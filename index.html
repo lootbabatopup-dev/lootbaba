@@ -1,0 +1,261 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090910">
+<title>LOOTBABA | Game Ka Baba</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+  background:#090910;color:#fff;
+  font-family:Arial,sans-serif;
+}
+header{
+  display:flex;justify-content:space-between;
+  align-items:center;padding:17px 6%;
+  background:#11111b;border-bottom:1px solid #29283a;
+  position:sticky;top:0;z-index:10;
+}
+.logo{font-size:25px;font-weight:900;letter-spacing:-1px}
+.logo span{color:#a78bfa}
+.menu{color:#ccc;font-size:13px}
+.hero{
+  padding:55px 6% 45px;text-align:center;
+  background:radial-gradient(ellipse at top,#30205c,#10101b 60%,#090910);
+}
+.tag{
+  display:inline-block;padding:8px 15px;
+  border:1px solid #8b5cf6;border-radius:30px;
+  color:#c4b5fd;font-size:12px;margin-bottom:20px;
+}
+.hero h1{font-size:clamp(34px,8vw,60px);font-weight:900}
+.hero h1 span{color:#a78bfa}
+.hero p{color:#aaa;margin:15px 0 25px;line-height:1.6}
+.primary{
+  display:inline-block;background:linear-gradient(90deg,#8b5cf6,#06b6d4);
+  color:white;padding:14px 25px;border-radius:10px;
+  text-decoration:none;font-weight:bold;border:0;
+}
+.stats{
+  display:flex;justify-content:center;gap:30px;
+  padding:22px 10px;background:#11111b;
+  border-top:1px solid #282538;border-bottom:1px solid #282538;
+}
+.stat strong{display:block;text-align:center;color:#a78bfa;font-size:19px}
+.stat small{color:#999;font-size:11px}
+section{padding:35px 6%}
+.heading{font-size:23px;margin-bottom:8px}
+.sub{color:#999;font-size:13px;margin-bottom:23px}
+.games{
+  display:grid;grid-template-columns:repeat(2,1fr);gap:13px;
+}
+.game{
+  padding:19px 12px;border-radius:14px;
+  background:#151522;border:1px solid #29283b;
+  cursor:pointer;transition:.2s;
+}
+.game.active{border:1px solid #a78bfa;background:#251d3d}
+.game .emoji{font-size:30px}
+.game h3{font-size:14px;margin-top:10px}
+.game p{font-size:11px;color:#999;margin-top:5px}
+.game:hover{transform:translateY(-3px)}
+#packages{
+  background:#10101a;
+}
+.packages{
+  display:grid;grid-template-columns:repeat(2,1fr);gap:12px;
+}
+.package{
+  padding:17px 12px;border:1px solid #302b42;
+  border-radius:13px;background:#191827;
+  text-align:center;
+}
+.package h3{font-size:14px}
+.package p{color:#aaa;font-size:12px;margin:9px 0}
+.price{color:#67e8f9;font-weight:bold;font-size:19px}
+.buy{
+  margin-top:12px;width:100%;padding:11px;
+  background:#8b5cf6;border:0;border-radius:8px;
+  color:white;font-weight:bold;cursor:pointer;
+}
+.buy:hover{background:#7042d9}
+.features{
+  display:grid;grid-template-columns:1fr 1fr;gap:12px;
+}
+.feature{
+  background:#151522;padding:17px;border-radius:12px;
+  border:1px solid #29283b;
+}
+.feature b{display:block;margin-bottom:7px}
+.feature p{font-size:12px;color:#999;line-height:1.5}
+footer{
+  text-align:center;padding:28px 15px;
+  background:#11111b;color:#999;font-size:12px;
+  line-height:2;border-top:1px solid #29283b;
+}
+footer b{color:#a78bfa}
+.modal{
+  display:none;position:fixed;inset:0;
+  background:#000c;z-index:20;
+  align-items:center;justify-content:center;padding:15px;
+}
+.modal.show{display:flex}
+.modal-box{
+  background:#171725;border:1px solid #514174;
+  padding:22px;border-radius:16px;width:100%;max-width:400px;
+}
+.modal-box h2{margin-bottom:15px}
+.modal-box input,.modal-box select{
+  width:100%;padding:13px;margin:7px 0;
+  border:1px solid #39364b;border-radius:8px;
+  background:#0e0e18;color:white;
+}
+.modal-box button{width:100%;padding:13px;margin-top:10px}
+.close{background:#343344!important}
+.notice{color:#facc15;font-size:11px;margin-top:12px;line-height:1.5}
+@media(min-width:700px){
+  .games{grid-template-columns:repeat(3,1fr)}
+  .packages{grid-template-columns:repeat(4,1fr)}
+  .features{grid-template-columns:repeat(4,1fr)}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">LOOT<span>BABA</span></div>
+  <div class="menu">🎮 GAME KA BABA!</div>
+</header>
+
+<div class="hero">
+  <div class="tag">⚡ YOUR GAMING TOP-UP STORE</div>
+  <h1>GAME KA <span>BABA!</span></h1>
+  <p>Top-up your favourite games.<br>
+  Get ready to unlock your next level.</p>
+  <a href="#games" class="primary">EXPLORE GAMES →</a>
+</div>
+
+<div class="stats">
+  <div class="stat"><strong>24/7</strong><small>Support</small></div>
+  <div class="stat"><strong>FAST</strong><small>Ordering</small></div>
+  <div class="stat"><strong>SAFE</strong><small>Payments</small></div>
+</div>
+
+<section id="games">
+  <h2 class="heading">🎮 Choose Your Game</h2>
+  <p class="sub">Select your favourite game to explore packages.</p>
+  <div class="games" id="gameList"></div>
+</section>
+
+<section id="packages">
+  <h2 class="heading">💎 Top-Up Packages</h2>
+  <p class="sub" id="selectedGame">Select a game first.</p>
+  <div class="packages" id="packageList">
+    <p style="color:#999;font-size:13px">Choose a game above to see packages.</p>
+  </div>
+</section>
+
+<section>
+  <h2 class="heading">🔥 Why LOOTBABA?</h2>
+  <p class="sub">Your gaming, our priority.</p>
+  <div class="features">
+    <div class="feature"><b>⚡ Fast Orders</b><p>Simple ordering experience.</p></div>
+    <div class="feature"><b>🔒 Secure</b><p>Payment details handled carefully.</p></div>
+    <div class="feature"><b>💳 Easy Payment</b><p>Multiple payment options planned.</p></div>
+    <div class="feature"><b>🎧 Support</b><p>Help when you need it.</p></div>
+  </div>
+</section>
+
+<footer>
+  <b>LOOTBABA</b><br>
+  GAME KA BABA! 🎮<br>
+  © 2026 LOOTBABA. All Rights Reserved.
+</footer>
+
+<div class="modal" id="checkout">
+  <div class="modal-box">
+    <h2>🎮 Place Your Order</h2>
+    <p id="orderPackage" style="color:#c4b5fd;margin-bottom:12px"></p>
+    <form id="orderForm">
+      <input id="playerId" placeholder="Player ID / UID" required>
+      <input id="playerName" placeholder="Player Name" required>
+      <input id="whatsapp" type="tel" placeholder="WhatsApp Number" required>
+      <select id="payment" required>
+        <option value="">Choose Payment Method</option>
+        <option>eSewa</option>
+        <option>Khalti</option>
+        <option>Fonepay</option>
+        <option>Bank Transfer</option>
+      </select>
+      <input id="reference" placeholder="Payment Reference Code" required>
+      <button class="buy" type="submit">SUBMIT ORDER</button>
+      <button class="buy close" type="button" onclick="closeModal()">CANCEL</button>
+    </form>
+    <p class="notice">Demo only: Orders are not sent to a server yet. Do not submit real payment details.</p>
+  </div>
+</div>
+
+<script>
+const games=[
+ {id:"freefire",name:"Free Fire",desc:"Diamonds",emoji:"🔥",
+  packages:[["100 Diamonds",100],["310 Diamonds",280],["520 Diamonds",450],["1060 Diamonds",900]]},
+ {id:"pubg",name:"PUBG Mobile",desc:"UC Packages",emoji:"🔫",
+  packages:[["60 UC",100],["325 UC",480],["660 UC",950],["1800 UC",2400]]},
+ {id:"ml",name:"Mobile Legends",desc:"Diamonds",emoji:"⚔️",
+  packages:[["86 Diamonds",150],["172 Diamonds",290],["257 Diamonds",430],["706 Diamonds",1100]]},
+ {id:"roblox",name:"Roblox",desc:"Robux",emoji:"🧱",
+  packages:[["80 Robux",150],["400 Robux",650],["800 Robux",1200],["1700 Robux",2400]]},
+ {id:"genshin",name:"Genshin Impact",desc:"Genesis Crystals",emoji:"✨",
+  packages:[["60 Crystals",120],["300 Crystals",550],["980 Crystals",1600],["1980 Crystals",3200]]},
+ {id:"tiktok",name:"TikTok",desc:"Coins",emoji:"🎵",
+  packages:[["70 Coins",130],["350 Coins",650],["700 Coins",1300],["1400 Coins",2600]]}
+];
+
+let selected=null;
+let currentPackage=null;
+
+const gameList=document.getElementById("gameList");
+const packageList=document.getElementById("packageList");
+
+games.forEach(game=>{
+ const card=document.createElement("div");
+ card.className="game";
+ card.innerHTML=`<div class="emoji">${game.emoji}</div><h3>${game.name}</h3><p>${game.desc}</p>`;
+ card.onclick=()=>selectGame(game,card);
+ gameList.appendChild(card);
+});
+
+function selectGame(game,card){
+ selected=game;
+ document.querySelectorAll(".game").forEach(el=>el.classList.remove("active"));
+ card.classList.add("active");
+ document.getElementById("selectedGame").textContent=game.name+" — Available Packages";
+ packageList.innerHTML="";
+ game.packages.forEach(pkg=>{
+  const box=document.createElement("div");
+  box.className="package";
+  box.innerHTML=`<h3>${pkg[0]}</h3><p class="price">NPR ${pkg[1]}</p><button class="buy">BUY NOW</button>`;
+  box.querySelector("button").onclick=()=>openCheckout(game,pkg);
+  packageList.appendChild(box);
+ });
+ document.getElementById("packages").scrollIntoView({behavior:"smooth"});
+}
+
+function openCheckout(game,pkg){
+ currentPackage={game:game.name,name:pkg[0],price:pkg[1]};
+ document.getElementById("orderPackage").textContent=
+ game.name+" — "+pkg[0]+" — NPR "+pkg[1];
+ document.getElementById("checkout").classList.add("show");
+}
+function closeModal(){
+ document.getElementById("checkout").classList.remove("show");
+}
+document.getElementById("orderForm").addEventListener("submit",function(e){
+ e.preventDefault();
+ alert("This is only a design demo. Backend and real order submission are not connected yet.");
+});
+</script>
+</body>
+</html>
