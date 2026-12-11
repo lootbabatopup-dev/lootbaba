@@ -1,699 +1,456 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#07111f">
+<meta name="theme-color" content="#060d1f">
+<meta name="robots" content="noindex,nofollow">
 <title>LOOTBABA | Control Center</title>
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800;900&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#07111f;color:#edf5ff;font-family:Outfit,sans-serif}
-.wrap{max-width:1250px;margin:auto;padding:20px}
-.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:20px}
-.brand{font-size:25px;font-weight:900;color:#25c8ff}
-.muted{color:#91a4ba;font-size:13px}
-.card,.stat{background:#101e30;border:1px solid #20354d;border-radius:15px;padding:18px;margin-bottom:16px}
-input,select,textarea{width:100%;padding:12px;background:#091626;border:1px solid #2a405a;color:white;border-radius:9px;font:inherit;margin:7px 0 13px}
-textarea{min-height:85px;resize:vertical}
-label{font-size:13px;color:#b8cee5}
-button{border:0;border-radius:9px;padding:10px 14px;font:inherit;font-weight:700;cursor:pointer;margin:3px}
-.primary{background:#14b8ed;color:#03111c}
-.success{background:#16a36a;color:white}
-.danger{background:#ef4444;color:white}
-.warning{background:#d69b27;color:#171000}
-.secondary{background:#263b54;color:white}
-.tabs{display:flex;gap:7px;flex-wrap:wrap;margin:18px 0}
-.tab{background:#14243a;color:#b9d4ed;border:1px solid #29445f}
-.tab.active{background:#14b8ed;color:#03111c}
-.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
-.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-.stat strong{display:block;font-size:25px;margin-top:8px}
+:root{--bg:#060d1f;--p:#0b1633;--p2:#0f1d42;--line:#1d3a70;--cyan:#22c3ff;--blue:#2b8cff;--green:#2ee59d;--text:#f2f6ff;--muted:#8fa3cc;--grad:linear-gradient(100deg,#2b8cff,#22c3ff)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:radial-gradient(ellipse 80% 30% at 60% 0,#0f2c63,transparent 70%),var(--bg);color:var(--text);font-family:Outfit,Arial,sans-serif;min-height:100vh}
 .hidden{display:none!important}
+.muted{color:var(--muted);font-size:13px}
 .message{font-size:13px;color:#ffbd64;margin:10px 0;overflow-wrap:anywhere}
+.help{font-size:12px;color:var(--muted);line-height:1.7;margin:8px 0}
+/* layout */
+.side{position:fixed;left:0;top:0;bottom:0;width:250px;background:linear-gradient(180deg,#0b1a40,#07122b);border-right:1px solid var(--line);padding:18px 14px;display:flex;flex-direction:column;z-index:30;transition:.25s}
+.brand{font-size:22px;font-weight:900;color:var(--cyan);padding:4px 8px 2px}.brand span{color:#fff}
+.side small{display:block;font-size:9px;letter-spacing:3px;color:var(--cyan);padding:0 8px 18px}
+.nav{display:flex;flex-direction:column;gap:6px;flex:1;overflow:auto}
+.nav button{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:transparent;color:#b9d4ed;border:1px solid transparent;padding:12px 12px;border-radius:12px;font:inherit;font-weight:700;cursor:pointer;transition:.2s}
+.nav button:hover{background:#12285a}
+.nav button.active{background:var(--grad);color:#04122b;box-shadow:0 0 18px #22c3ff40}
+.nav .badge{margin-left:auto;background:#ef4444;color:#fff;border-radius:20px;font-size:11px;padding:2px 8px}
+.main{margin-left:250px;padding:18px 22px 60px}
+.topbar{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.topbar h2{font-size:22px;flex:1}
+.burger{display:none;background:var(--p2);border:1px solid var(--line);color:var(--cyan);width:42px;height:42px;border-radius:10px;font-size:20px}
+.overlay{display:none;position:fixed;inset:0;background:#000a;z-index:20}
+@media(max-width:900px){.side{transform:translateX(-100%)}.side.open{transform:none}.overlay.show{display:block}.main{margin-left:0;padding:14px 12px 60px}.burger{display:block}}
+/* ui */
+.card,.stat,.item{background:linear-gradient(145deg,var(--p2),var(--p));border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:16px}
+.item{background:#0a1929;padding:14px;margin:10px 0;border-radius:12px}.item strong{color:var(--cyan)}
+.card h3{margin-bottom:14px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.stat{margin:0;position:relative;overflow:hidden}.stat:after{content:"";position:absolute;right:-20px;top:-20px;width:70px;height:70px;background:radial-gradient(#22c3ff33,transparent 70%)}
+.stat strong{display:block;font-size:26px;margin-top:6px;color:var(--cyan)}
+@media(max-width:700px){.grid{grid-template-columns:repeat(2,1fr)}.grid2{grid-template-columns:1fr}.stat strong{font-size:20px}}
+label{display:block;font-size:13px;color:#c5d9ff;font-weight:600;margin-top:12px}
+input,select,textarea{width:100%;padding:12px;margin-top:6px;background:#060d1f;border:1px solid var(--line);color:#fff;border-radius:10px;font:inherit;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--cyan);box-shadow:0 0 10px #22c3ff30}
+textarea{min-height:85px;resize:vertical}
+button{border:0;border-radius:10px;padding:10px 14px;font:inherit;font-weight:800;cursor:pointer;margin:3px;transition:.15s}
+button:active{transform:scale(.96)}
+.primary{background:var(--grad);color:#04122b}.success{background:#16a36a;color:#fff}.danger{background:#ef4444;color:#fff}.warning{background:#d69b27;color:#171000}.secondary{background:#263b54;color:#fff}
+.pill{display:inline-block;padding:4px 10px;border-radius:20px;background:#263b54;font-size:11px;font-weight:700}
+.pill.Verified,.pill.Completed{background:#0f5c3e;color:#7dffc8}.pill.Rejected{background:#5c1f1f;color:#ffb0b0}.pill.Pending,.pill.Unverified{background:#5c4a14;color:#ffd98a}
 .table-wrap{overflow-x:auto}
-table{width:100%;border-collapse:collapse;min-width:850px}
-th,td{text-align:left;padding:12px;border-bottom:1px solid #24364b;font-size:13px;vertical-align:top}
-th{color:#8fc9e9}
-.actions{display:flex;gap:5px;flex-wrap:wrap}
-.actions button{font-size:11px}
-.pill{display:inline-block;padding:5px 9px;border-radius:20px;background:#263b54;font-size:11px}
-.preview{max-width:180px;max-height:180px;object-fit:contain;background:#08152f;border:1px solid #29445f;border-radius:12px;padding:8px;margin:8px 0}
-.item{background:#0a1929;border:1px solid #24364b;padding:14px;border-radius:12px;margin:10px 0}
-.item strong{color:#25c8ff}
-.section-title{margin-top:0}
-.help{font-size:12px;color:#91a4ba;line-height:1.7}
-@media(max-width:750px){.grid{grid-template-columns:repeat(2,1fr)}.grid2{grid-template-columns:1fr}.wrap{padding:12px}.stat strong{font-size:21px}}
+table{width:100%;border-collapse:collapse;min-width:820px}
+th,td{text-align:left;padding:12px;border-bottom:1px solid #24364b;font-size:13px;vertical-align:top}th{color:#8fc9e9}
+.actions{display:flex;gap:4px;flex-wrap:wrap;margin-top:8px}.actions button{font-size:11px;padding:8px 10px}
+.preview{max-width:200px;max-height:200px;object-fit:contain;background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px;margin:10px 0;display:block}
+.login{max-width:430px;margin:70px auto}
 </style>
 </head>
 <body>
-<div class="wrap">
 
-<header class="top">
- <div>
-  <div class="brand">LOOTBABA <span style="color:white">CONTROL CENTER</span></div>
-  <div class="muted">GAME KA BABA! — Admin Management</div>
- </div>
- <button id="logoutBtn" class="danger hidden">Logout</button>
-</header>
-
-<section id="loginSection" class="card" style="max-width:430px;margin:65px auto">
- <h2>Admin Login</h2>
- <p class="muted">Login with your authorized admin account.</p>
- <form id="loginForm">
-  <label>Email</label>
-  <input id="email" type="email" required placeholder="Admin email">
-  <label>Password</label>
-  <input id="password" type="password" required placeholder="Password">
-  <button class="primary" style="width:100%" type="submit">Login</button>
- </form>
- <div id="loginMessage" class="message"></div>
+<section id="loginSection" class="card login">
+<div class="brand">LOOT<span>BABA</span></div><small class="muted">GAME KA BABA! — Admin Login</small>
+<form id="loginForm">
+<label>Email</label><input id="email" type="email" required placeholder="Admin email">
+<label>Password</label><input id="password" type="password" required placeholder="Password">
+<button class="primary" style="width:100%;margin:16px 0 0" type="submit">Login</button>
+</form>
+<div id="loginMessage" class="message"></div>
 </section>
 
-<main id="dashboard" class="hidden">
+<div id="app" class="hidden">
+<div class="overlay" id="overlay"></div>
+<aside class="side" id="side">
+<div class="brand">LOOT<span>BABA</span></div><small>CONTROL CENTER</small>
+<nav class="nav">
+<button data-act="tab" data-id="homePanel" class="active">🏠 Dashboard</button>
+<button data-act="tab" data-id="ordersPanel">📦 Orders <span class="badge hidden" id="pendBadge">0</span></button>
+<button data-act="tab" data-id="paymentPanel">💳 Payment &amp; QR</button>
+<button data-act="tab" data-id="gamesPanel">🎮 Games</button>
+<button data-act="tab" data-id="packagesPanel">💎 Packages &amp; Prices</button>
+<button data-act="tab" data-id="settingsPanel">⚙️ Website Settings</button>
+</nav>
+<div class="muted" id="adminEmail" style="padding:8px;overflow-wrap:anywhere"></div>
+<button id="logoutBtn" class="danger">Logout</button>
+</aside>
 
- <div class="top">
-  <div>
-   <h2 style="margin-bottom:3px">Dashboard Overview</h2>
-   <div class="muted" id="adminEmail"></div>
-  </div>
-  <button class="primary" id="refreshBtn">Refresh Data</button>
- </div>
+<div class="main">
+<div class="topbar">
+<button class="burger" id="burger">☰</button>
+<h2 id="pageTitle">Dashboard</h2>
+<button class="primary" id="refreshBtn">⟳ Refresh</button>
+</div>
 
- <div class="grid">
-  <div class="stat"><span class="muted">Total Orders</span><strong id="totalOrders">0</strong></div>
-  <div class="stat"><span class="muted">Pending Orders</span><strong id="pendingOrders">0</strong></div>
-  <div class="stat"><span class="muted">Completed Orders</span><strong id="completedOrders">0</strong></div>
-  <div class="stat"><span class="muted">Verified Revenue</span><strong id="revenue">NPR 0</strong></div>
- </div>
+<!-- HOME -->
+<section id="homePanel" class="panel">
+<div class="grid">
+<div class="stat"><span class="muted">Total Orders</span><strong id="totalOrders">0</strong></div>
+<div class="stat"><span class="muted">Today's Orders</span><strong id="todayOrders">0</strong></div>
+<div class="stat"><span class="muted">Pending Orders</span><strong id="pendingOrders">0</strong></div>
+<div class="stat"><span class="muted">Completed Orders</span><strong id="completedOrders">0</strong></div>
+<div class="stat"><span class="muted">Unverified Payments</span><strong id="unverified">0</strong></div>
+<div class="stat"><span class="muted">Verified Revenue</span><strong id="revenue">NPR 0</strong></div>
+</div>
+<div class="card" style="margin-top:16px"><h3>Recent Orders</h3><div id="recentOrders" class="table-wrap">Loading...</div></div>
+<div class="card"><h3>Quick Actions</h3>
+<button class="secondary" data-act="tab" data-id="paymentPanel">Change QR</button>
+<button class="secondary" data-act="tab" data-id="packagesPanel">Edit Prices</button>
+<button class="secondary" data-act="tab" data-id="gamesPanel">Manage Games</button>
+<button class="secondary" data-act="tab" data-id="settingsPanel">Website Notice</button>
+</div>
+</section>
 
- <nav class="tabs">
-  <button class="tab active" data-tab="ordersPanel">Orders</button>
-  <button class="tab" data-tab="paymentPanel">Payment & QR</button>
-  <button class="tab" data-tab="gamesPanel">Games</button>
-  <button class="tab" data-tab="packagesPanel">Packages & Prices</button>
-  <button class="tab" data-tab="settingsPanel">Website Settings</button>
- </nav>
+<!-- ORDERS -->
+<section id="ordersPanel" class="panel card hidden">
+<h3>Orders Management</h3>
+<div class="grid2">
+<div><label>Search Orders</label><input id="searchInput" placeholder="UID, name, WhatsApp, transaction code..."></div>
+<div><label>Filter Orders</label><select id="filterSelect">
+<option value="All">All Orders</option><option value="Pending">Pending</option><option value="Processing">Processing</option><option value="Completed">Completed</option><option value="Verified">Payment Verified</option><option value="Unverified">Payment Unverified</option><option value="Rejected">Payment Rejected</option></select></div>
+</div>
+<button class="secondary" id="exportBtn" style="margin-top:12px">⬇ Export CSV</button>
+<div id="ordersMessage" class="message"></div>
+<div id="ordersContainer" class="table-wrap">Loading orders...</div>
+</section>
 
- <!-- ORDERS -->
- <section id="ordersPanel" class="panel card">
-  <h3 class="section-title">Orders Management</h3>
-  <div class="grid2">
-   <div>
-    <label>Search Orders</label>
-    <input id="searchInput" placeholder="UID, name, WhatsApp, transaction code...">
-   </div>
-   <div>
-    <label>Filter Orders</label>
-    <select id="filterSelect">
-     <option value="All">All Orders</option>
-     <option value="Pending">Pending</option>
-     <option value="Processing">Processing</option>
-     <option value="Completed">Completed</option>
-     <option value="Verified">Payment Verified</option>
-     <option value="Unverified">Payment Unverified</option>
-     <option value="Rejected">Payment Rejected</option>
-    </select>
-   </div>
-  </div>
-  <div id="ordersMessage" class="message"></div>
-  <div id="ordersContainer" class="table-wrap">Loading orders...</div>
- </section>
+<!-- PAYMENT -->
+<section id="paymentPanel" class="panel card hidden">
+<h3>Payment &amp; QR Settings</h3>
+<p class="help">यहाँ से QR Image Upload करके Customer Website पर दिखा सकते हो। पुराना QR बदलने के लिए नया QR Upload करो।</p>
+<form id="paymentForm">
+<label>Payment Method Name</label>
+<select id="paymentMethod"><option value="Fonepay">Fonepay</option><option value="eSewa">eSewa</option><option value="Khalti">Khalti</option><option value="Bank Transfer">Bank Transfer</option></select>
+<label>Payment Account Name</label><input id="paymentAccountName" placeholder="Account holder name">
+<label>Payment Account Number</label><input id="paymentAccountNumber" placeholder="Phone number / Account number">
+<label>Upload Payment QR Image</label>
+<input id="qrFile" type="file" accept="image/png,image/jpeg,image/webp">
+<button type="button" class="secondary" id="uploadQrBtn">Upload QR Image</button>
+<div id="qrMessage" class="message"></div>
+<img id="qrPreview" class="preview hidden" alt="Payment QR preview">
+<label>QR Image URL</label><input id="paymentQrUrl" placeholder="Upload QR to generate URL">
+<button type="button" class="danger" id="removeQrBtn">Remove QR</button>
+<br><button class="primary" type="submit" style="margin-top:14px">Save Payment Settings</button>
+</form>
+<div class="help">नोट: QR Image सार्वजनिक दिखाई देगी। केवल अपना सही और verified payment QR Upload करना।</div>
+</section>
 
- <!-- PAYMENT -->
- <section id="paymentPanel" class="panel card hidden">
-  <h3 class="section-title">Payment & QR Settings</h3>
-  <p class="help">यहाँ से QR Image Upload करके Customer Website पर दिखा सकते हो। पुराना QR बदलने के लिए नया QR Upload करो।</p>
+<!-- GAMES -->
+<section id="gamesPanel" class="panel card hidden">
+<h3>Games Manager</h3>
+<form id="gameForm"><input type="hidden" id="gameEditId">
+<div class="grid2">
+<div><label>Game Name</label><input id="gameName" required placeholder="Example: Free Fire"></div>
+<div><label>Game Slug (URL name)</label><input id="gameSlug" required placeholder="Example: free-fire"></div>
+<div><label>Game Emoji</label><input id="gameEmoji" placeholder="🔥"></div>
+<div><label>Display Order</label><input id="gameOrder" type="number" value="0"></div>
+</div>
+<label>Description</label><input id="gameDescription" placeholder="Diamonds &amp; Membership">
+<button class="primary" type="submit" id="gameSaveBtn" style="margin-top:14px">Add Game</button>
+<button type="button" class="secondary hidden" id="cancelGameEdit">Cancel Edit</button>
+</form>
+<div id="gamesMessage" class="message"></div>
+<h3 style="margin-top:14px">All Games</h3><div id="gamesList"></div>
+</section>
 
-  <form id="paymentForm">
-   <label>Payment Method Name</label>
-   <select id="paymentMethod">
-    <option value="Fonepay">Fonepay</option>
-    <option value="eSewa">eSewa</option>
-    <option value="Khalti">Khalti</option>
-    <option value="Bank Transfer">Bank Transfer</option>
-   </select>
+<!-- PACKAGES -->
+<section id="packagesPanel" class="panel card hidden">
+<h3>Packages &amp; Prices Manager</h3>
+<form id="packageForm"><input type="hidden" id="packageEditId">
+<label>Select Game</label><select id="packageGame" required></select>
+<label>Package Name</label><input id="packageName" required placeholder="Example: 100 Diamonds">
+<label>Price (NPR)</label><input id="packagePrice" type="number" min="0" step="0.01" placeholder="Example: 120">
+<label>Display Order</label><input id="packageOrder" type="number" value="0">
+<button class="primary" type="submit" id="packageSaveBtn" style="margin-top:14px">Add Package</button>
+<button type="button" class="secondary hidden" id="cancelPackageEdit">Cancel Edit</button>
+</form>
+<div id="packagesMessage" class="message"></div>
+<h3 style="margin-top:14px">All Packages</h3>
+<label>Filter by Game</label><select id="packageFilter"></select>
+<div id="packagesList"></div>
+</section>
 
-   <label>Payment Account Name</label>
-   <input id="paymentAccountName" placeholder="Account holder name">
-
-   <label>Payment Account Number</label>
-   <input id="paymentAccountNumber" placeholder="Phone number / Account number">
-
-   <label>Upload Payment QR Image</label>
-   <input id="qrFile" type="file" accept="image/png,image/jpeg,image/webp">
-   <button type="button" class="secondary" id="uploadQrBtn">Upload QR Image</button>
-   <div id="qrMessage" class="message"></div>
-   <img id="qrPreview" class="preview hidden" alt="Payment QR preview">
-
-   <label>QR Image URL</label>
-   <input id="paymentQrUrl" placeholder="Upload QR to generate URL">
-   <button type="button" class="danger" id="removeQrBtn">Remove QR</button>
-   <br><br>
-   <button class="primary" type="submit">Save Payment Settings</button>
-  </form>
-  <div class="help">नोट: QR Image सार्वजनिक दिखाई देगी। केवल अपना सही और verified payment QR Upload करना।</div>
- </section>
-
- <!-- GAMES -->
- <section id="gamesPanel" class="panel card hidden">
-  <h3 class="section-title">Games Manager</h3>
-  <form id="gameForm">
-   <input type="hidden" id="gameEditId">
-   <div class="grid2">
-    <div>
-     <label>Game Name</label>
-     <input id="gameName" required placeholder="Example: Free Fire">
-    </div>
-    <div>
-     <label>Game Slug (URL name)</label>
-     <input id="gameSlug" required placeholder="Example: free-fire">
-    </div>
-    <div>
-     <label>Game Emoji</label>
-     <input id="gameEmoji" placeholder="🔥">
-    </div>
-    <div>
-     <label>Display Order</label>
-     <input id="gameOrder" type="number" value="0">
-    </div>
-   </div>
-   <label>Description</label>
-   <input id="gameDescription" placeholder="Diamonds & Membership">
-   <button class="primary" type="submit" id="gameSaveBtn">Add Game</button>
-   <button type="button" class="secondary hidden" id="cancelGameEdit">Cancel Edit</button>
-  </form>
-  <div id="gamesMessage" class="message"></div>
-  <h3>All Games</h3>
-  <div id="gamesList"></div>
- </section>
-
- <!-- PACKAGES -->
- <section id="packagesPanel" class="panel card hidden">
-  <h3 class="section-title">Packages & Prices Manager</h3>
-  <form id="packageForm">
-   <input type="hidden" id="packageEditId">
-   <label>Select Game</label>
-   <select id="packageGame" required></select>
-   <label>Package Name</label>
-   <input id="packageName" required placeholder="Example: 100 Diamonds">
-   <label>Price (NPR)</label>
-   <input id="packagePrice" type="number" min="0" step="0.01" placeholder="Example: 120">
-   <label>Display Order</label>
-   <input id="packageOrder" type="number" value="0">
-   <button class="primary" type="submit" id="packageSaveBtn">Add Package</button>
-   <button type="button" class="secondary hidden" id="cancelPackageEdit">Cancel Edit</button>
-  </form>
-  <div id="packagesMessage" class="message"></div>
-  <h3>All Packages</h3>
-  <div id="packagesList"></div>
- </section>
-
- <!-- WEBSITE SETTINGS -->
- <section id="settingsPanel" class="panel card hidden">
-  <h3 class="section-title">Website Settings</h3>
-  <form id="settingsForm">
-   <label>Website Name</label>
-   <input id="siteName" placeholder="LOOTBABA">
-   <label>Tagline</label>
-   <input id="tagline" placeholder="GAME KA BABA!">
-   <label>WhatsApp Support Number</label>
-   <input id="whatsapp" placeholder="9779716384808">
-   <label>Announcement / Notice</label>
-   <textarea id="announcement" placeholder="Enter announcement for customers"></textarea>
-
-   <label>Upload Website Logo</label>
-   <input id="logoFile" type="file" accept="image/png,image/jpeg,image/webp">
-   <button type="button" class="secondary" id="uploadLogoBtn">Upload Logo</button>
-   <div id="logoMessage" class="message"></div>
-   <img id="logoPreview" class="preview hidden" alt="Logo preview">
-   <label>Logo Image URL</label>
-   <input id="logoUrl" placeholder="Logo URL">
-
-   <label>Upload Website Banner</label>
-   <input id="bannerFile" type="file" accept="image/png,image/jpeg,image/webp">
-   <button type="button" class="secondary" id="uploadBannerBtn">Upload Banner</button>
-   <div id="bannerMessage" class="message"></div>
-   <img id="bannerPreview" class="preview hidden" alt="Banner preview">
-   <label>Banner Image URL</label>
-   <input id="bannerUrl" placeholder="Banner URL">
-
-   <br><br>
-   <button class="primary" type="submit">Save Website Settings</button>
-  </form>
-  <div id="settingsMessage" class="message"></div>
- </section>
-
-</main>
+<!-- SETTINGS -->
+<section id="settingsPanel" class="panel card hidden">
+<h3>Website Settings</h3>
+<form id="settingsForm">
+<label>Website Name</label><input id="siteName" placeholder="LOOTBABA">
+<label>Tagline</label><input id="tagline" placeholder="GAME KA BABA!">
+<label>WhatsApp Support Number</label><input id="whatsapp" placeholder="9779716384808">
+<label>Announcement / Notice</label><textarea id="announcement" placeholder="Enter announcement for customers"></textarea>
+<label>Upload Website Logo</label><input id="logoFile" type="file" accept="image/png,image/jpeg,image/webp">
+<button type="button" class="secondary" id="uploadLogoBtn">Upload Logo</button>
+<div id="logoMessage" class="message"></div><img id="logoPreview" class="preview hidden" alt="Logo preview">
+<label>Logo Image URL</label><input id="logoUrl" placeholder="Logo URL">
+<label>Upload Website Banner</label><input id="bannerFile" type="file" accept="image/png,image/jpeg,image/webp">
+<button type="button" class="secondary" id="uploadBannerBtn">Upload Banner</button>
+<div id="bannerMessage" class="message"></div><img id="bannerPreview" class="preview hidden" alt="Banner preview">
+<label>Banner Image URL</label><input id="bannerUrl" placeholder="Banner URL">
+<br><button class="primary" type="submit" style="margin-top:14px">Save Website Settings</button>
+</form>
+<div id="settingsMessage" class="message"></div>
+</section>
+</div>
 </div>
 
 <script type="module">
 import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
-
-const SUPABASE_URL="https://kxblpdzyunuzvqzleocb.supabase.co";
-const SUPABASE_KEY="sb_publishable_B7scxO-tGqC7asmYZLg98g_QqqiayfP";
-const supabase=createClient(SUPABASE_URL,SUPABASE_KEY);
+const supabase=createClient("https://kxblpdzyunuzvqzleocb.supabase.co","sb_publishable_B7scxO-tGqC7asmYZLg98g_QqqiayfP");
 const $=id=>document.getElementById(id);
+let allOrders=[],allGames=[],allPackages=[],settings=null;
 
-let allOrders=[];
-let allGames=[];
-let allPackages=[];
-let settings=null;
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+const money=v=>"NPR "+Number(v||0).toLocaleString("en-IN");
+const message=(id,t)=>{$(id).textContent=t};
+function preview(id,url){const i=$(id);if(url){i.src=url;i.classList.remove("hidden")}else{i.removeAttribute("src");i.classList.add("hidden")}}
 
-function esc(v){
- return String(v??"").replace(/[&<>"']/g,c=>({
- "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
- })[c]);
-}
-function money(v){
- return "NPR "+Number(v||0).toLocaleString("en-IN");
-}
-function message(id,text){
- $(id).textContent=text;
-}
-function preview(id,url){
- const img=$(id);
- if(url){
-  img.src=url;
-  img.classList.remove("hidden");
- }else{
-  img.removeAttribute("src");
-  img.classList.add("hidden");
- }
-}
-
-function showLogin(text=""){
- $("loginSection").classList.remove("hidden");
- $("dashboard").classList.add("hidden");
- $("logoutBtn").classList.add("hidden");
- message("loginMessage",text);
-}
-function showDashboard(user){
- $("loginSection").classList.add("hidden");
- $("dashboard").classList.remove("hidden");
- $("logoutBtn").classList.remove("hidden");
- $("adminEmail").textContent=user.email||"Authorized Admin";
-}
-
+/* LOGIN */
+function showLogin(t=""){$("loginSection").classList.remove("hidden");$("app").classList.add("hidden");message("loginMessage",t)}
+function showDashboard(u){$("loginSection").classList.add("hidden");$("app").classList.remove("hidden");$("adminEmail").textContent=u.email||"Authorized Admin"}
 async function checkAdmin(user){
- const {data,error}=await supabase
-  .from("admin_users").select("user_id")
-  .eq("user_id",user.id).maybeSingle();
-
- if(error||!data){
-  await supabase.auth.signOut();
-  showLogin("This account is not authorized as an admin.");
-  return;
- }
- showDashboard(user);
- await refreshAll();
+const {data,error}=await supabase.from("admin_users").select("user_id").eq("user_id",user.id).maybeSingle();
+if(error||!data){await supabase.auth.signOut();showLogin("This account is not authorized as an admin.");return}
+showDashboard(user);await refreshAll();
 }
-
 $("loginForm").addEventListener("submit",async e=>{
- e.preventDefault();
- message("loginMessage","Logging in...");
- const {data,error}=await supabase.auth.signInWithPassword({
-  email:$("email").value.trim(),
-  password:$("password").value
- });
- if(error){message("loginMessage",error.message);return;}
- await checkAdmin(data.user);
+e.preventDefault();message("loginMessage","Logging in...");
+const {data,error}=await supabase.auth.signInWithPassword({email:$("email").value.trim(),password:$("password").value});
+if(error){message("loginMessage",error.message);return}
+await checkAdmin(data.user);
 });
+$("logoutBtn").addEventListener("click",async()=>{await supabase.auth.signOut();allOrders=[];showLogin("You have logged out.")});
 
-$("logoutBtn").addEventListener("click",async()=>{
- await supabase.auth.signOut();
- allOrders=[];
- showLogin("You have logged out.");
-});
-
-document.querySelectorAll("[data-tab]").forEach(btn=>{
- btn.addEventListener("click",()=>{
-  document.querySelectorAll(".tab").forEach(x=>x.classList.remove("active"));
-  btn.classList.add("active");
-  document.querySelectorAll(".panel").forEach(x=>x.classList.add("hidden"));
-  $(btn.dataset.tab).classList.remove("hidden");
- });
-});
-
-async function refreshAll(){
- await Promise.all([
-  loadOrders(),loadSettings(),loadGames(),loadPackages()
- ]);
+/* NAVIGATION (left sidebar) */
+const titles={homePanel:"Dashboard",ordersPanel:"Orders",paymentPanel:"Payment & QR",gamesPanel:"Games",packagesPanel:"Packages & Prices",settingsPanel:"Website Settings"};
+function go(tab){
+document.querySelectorAll(".panel").forEach(x=>x.classList.add("hidden"));
+$(tab).classList.remove("hidden");
+document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.id===tab));
+$("pageTitle").textContent=titles[tab];
+closeSide();window.scrollTo({top:0});
 }
+const openSide=()=>{$("side").classList.add("open");$("overlay").classList.add("show")};
+const closeSide=()=>{$("side").classList.remove("open");$("overlay").classList.remove("show")};
+$("burger").onclick=openSide;$("overlay").onclick=closeSide;
+
+async function refreshAll(){await Promise.all([loadOrders(),loadSettings(),loadGames(),loadPackages()])}
 $("refreshBtn").addEventListener("click",refreshAll);
 
 /* ORDERS */
 async function loadOrders(){
- message("ordersMessage","Loading orders...");
- const {data,error}=await supabase.from("orders")
-  .select("*").order("created_at",{ascending:false});
- if(error){message("ordersMessage","Could not load orders: "+error.message);return;}
- allOrders=data||[];
- updateStats();
- renderOrders();
- message("ordersMessage",allOrders.length+" orders loaded.");
+message("ordersMessage","Loading orders...");
+const {data,error}=await supabase.from("orders").select("*").order("created_at",{ascending:false});
+if(error){message("ordersMessage","Could not load orders: "+error.message);$("recentOrders").textContent="Could not load orders.";return}
+allOrders=data||[];updateStats();renderOrders();renderRecent();
+message("ordersMessage",allOrders.length+" orders loaded.");
 }
 function updateStats(){
- $("totalOrders").textContent=allOrders.length;
- $("pendingOrders").textContent=allOrders.filter(o=>o.status==="Pending").length;
- $("completedOrders").textContent=allOrders.filter(o=>o.status==="Completed").length;
- const total=allOrders.filter(o=>o.payment_status==="Verified")
-  .reduce((s,o)=>s+Number(o.amount||0),0);
- $("revenue").textContent=money(total);
+const t=new Date().toDateString(),pend=allOrders.filter(o=>o.status==="Pending").length;
+$("totalOrders").textContent=allOrders.length;
+$("todayOrders").textContent=allOrders.filter(o=>new Date(o.created_at).toDateString()===t).length;
+$("pendingOrders").textContent=pend;
+$("completedOrders").textContent=allOrders.filter(o=>o.status==="Completed").length;
+$("unverified").textContent=allOrders.filter(o=>o.payment_status==="Unverified").length;
+$("revenue").textContent=money(allOrders.filter(o=>o.payment_status==="Verified").reduce((s,o)=>s+Number(o.amount||0),0));
+$("pendBadge").textContent=pend;$("pendBadge").classList.toggle("hidden",!pend);
 }
-function renderOrders(){
- const search=$("searchInput").value.toLowerCase().trim();
- const filter=$("filterSelect").value;
- const rows=allOrders.filter(o=>{
-  const match=[
-   o.game,o.package_name,o.player_id,o.player_name,
-   o.whatsapp,o.payment_reference
-  ].some(v=>String(v||"").toLowerCase().includes(search));
-  return match&&(filter==="All"||o.status===filter||o.payment_status===filter);
- });
- if(!rows.length){
-  $("ordersContainer").innerHTML='<p class="muted">No matching orders.</p>';
-  return;
- }
- $("ordersContainer").innerHTML=`
- <table><thead><tr>
- <th>Order Details</th><th>Player</th><th>Payment</th><th>Status</th><th>Actions</th>
- </tr></thead><tbody>
- ${rows.map(o=>`
- <tr>
- <td><b>${esc(o.game)}</b><br>${esc(o.package_name)}<br>
- <b>${money(o.amount)}</b><br><span class="muted">${new Date(o.created_at).toLocaleString()}</span><br>
- <span class="muted">ID: ${esc(o.id)}</span></td>
- <td>UID: ${esc(o.player_id)}<br>Name: ${esc(o.player_name)}<br>WhatsApp: ${esc(o.whatsapp)}</td>
- <td>${esc(o.payment_method)}<br>Ref: <b>${esc(o.payment_reference)}</b><br>
- <span class="pill">${esc(o.payment_status)}</span></td>
- <td><select data-status="${esc(o.id)}" class="statusSelect">
- ${["Pending","Processing","Completed"].map(s=>`<option ${o.status===s?"selected":""}>${s}</option>`).join("")}
- </select></td>
- <td><div class="actions">
- <button class="success" data-payment="Verified" data-id="${esc(o.id)}">Verify</button>
- <button class="warning" data-payment="Rejected" data-id="${esc(o.id)}">Reject</button>
- <button class="danger" data-delete="${esc(o.id)}">Delete</button>
- </div></td>
- </tr>`).join("")}
- </tbody></table>`;
-
- document.querySelectorAll("[data-payment]").forEach(b=>
-  b.addEventListener("click",()=>updatePayment(b.dataset.id,b.dataset.payment)));
- document.querySelectorAll("[data-delete]").forEach(b=>
-  b.addEventListener("click",()=>deleteOrder(b.dataset.delete)));
- document.querySelectorAll(".statusSelect").forEach(s=>
-  s.addEventListener("change",()=>updateStatus(s.dataset.status,s.value)));
+function waLink(n){n=String(n||"").replace(/\D/g,"");if(n.length===10)n="977"+n;return "https://wa.me/"+n}
+function table(rows){
+return `<table><thead><tr><th>Order Details</th><th>Player</th><th>Payment</th><th>Status</th><th>Actions</th></tr></thead><tbody>
+${rows.map(o=>`<tr>
+<td><b>${esc(o.game)}</b><br>${esc(o.package_name)}<br><b>${money(o.amount)}</b><br><span class="muted">${new Date(o.created_at).toLocaleString()}</span><br><span class="muted">ID: ${esc(o.id)}</span></td>
+<td>UID: ${esc(o.player_id)}<br>Name: ${esc(o.player_name)}<br>WhatsApp: ${esc(o.whatsapp)}</td>
+<td>${esc(o.payment_method)}<br>Ref: <b>${esc(o.payment_reference)}</b><br><span class="pill ${esc(o.payment_status)}">${esc(o.payment_status)}</span></td>
+<td><select data-status="${esc(o.id)}" class="statusSelect">${["Pending","Processing","Completed"].map(s=>`<option ${o.status===s?"selected":""}>${s}</option>`).join("")}</select></td>
+<td><div class="actions">
+<button class="success" data-act="pay" data-v="Verified" data-id="${esc(o.id)}">Verify</button>
+<button class="warning" data-act="pay" data-v="Rejected" data-id="${esc(o.id)}">Reject</button>
+<a href="${waLink(o.whatsapp)}" target="_blank" rel="noopener noreferrer"><button class="secondary" type="button">WhatsApp</button></a>
+<button class="danger" data-act="delOrder" data-id="${esc(o.id)}">Delete</button>
+</div></td></tr>`).join("")}</tbody></table>`;
 }
-async function updatePayment(id,value){
- if(!confirm("Set payment status to "+value+"?"))return;
- const {error}=await supabase.from("orders")
-  .update({payment_status:value}).eq("id",id);
- if(error){alert(error.message);return;}
- await loadOrders();
+function renderRecent(){$("recentOrders").innerHTML=allOrders.length?table(allOrders.slice(0,5)):'<p class="muted">No orders yet.</p>'}
+function filtered(){
+const s=$("searchInput").value.toLowerCase().trim(),f=$("filterSelect").value;
+return allOrders.filter(o=>[o.game,o.package_name,o.player_id,o.player_name,o.whatsapp,o.payment_reference].some(v=>String(v||"").toLowerCase().includes(s))&&(f==="All"||o.status===f||o.payment_status===f));
 }
-async function updateStatus(id,value){
- const {error}=await supabase.from("orders").update({status:value}).eq("id",id);
- if(error){alert(error.message);return;}
- await loadOrders();
+function renderOrders(){const r=filtered();$("ordersContainer").innerHTML=r.length?table(r):'<p class="muted">No matching orders.</p>'}
+async function updatePayment(id,v){
+if(!confirm("Set payment status to "+v+"?"))return;
+const {error}=await supabase.from("orders").update({payment_status:v}).eq("id",id);
+if(error){alert(error.message);return}await loadOrders();
+}
+async function updateStatus(id,v){
+const {error}=await supabase.from("orders").update({status:v}).eq("id",id);
+if(error){alert(error.message);return}await loadOrders();
 }
 async function deleteOrder(id){
- if(!confirm("Permanently delete this order?"))return;
- const {error}=await supabase.from("orders").delete().eq("id",id);
- if(error){alert(error.message);return;}
- await loadOrders();
+if(!confirm("Permanently delete this order?"))return;
+const {error}=await supabase.from("orders").delete().eq("id",id);
+if(error){alert(error.message);return}await loadOrders();
 }
 $("searchInput").addEventListener("input",renderOrders);
 $("filterSelect").addEventListener("change",renderOrders);
+$("exportBtn").addEventListener("click",()=>{
+const cols=["created_at","game","package_name","amount","player_id","player_name","whatsapp","payment_method","payment_reference","status","payment_status","id"];
+const q=v=>'"'+String(v??"").replace(/"/g,'""')+'"';
+const csv=[cols.join(",")].concat(filtered().map(o=>cols.map(c=>q(o[c])).join(","))).join("\n");
+const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));a.download="lootbaba-orders.csv";a.click();
+});
 
 /* STORAGE UPLOAD */
-async function uploadImage(file,messageId){
- if(!file){message(messageId,"Please select an image first.");return null;}
- if(!["image/png","image/jpeg","image/webp"].includes(file.type)){
-  message(messageId,"Use PNG, JPG or WEBP image.");return null;
- }
- if(file.size>5*1024*1024){
-  message(messageId,"Image must be smaller than 5 MB.");return null;
- }
- message(messageId,"Uploading image...");
- const ext=file.name.split(".").pop().toLowerCase().replace(/[^a-z0-9]/g,"")||"png";
- const path=Date.now()+"-"+crypto.randomUUID()+"."+ext;
- const {error}=await supabase.storage.from("lootbaba-assets")
-  .upload(path,file,{upsert:false,contentType:file.type});
- if(error){message(messageId,"Upload failed: "+error.message);return null;}
- const {data}=supabase.storage.from("lootbaba-assets").getPublicUrl(path);
- message(messageId,"Image uploaded successfully.");
- return data.publicUrl;
+async function uploadImage(file,mid){
+if(!file){message(mid,"Please select an image first.");return null}
+if(!["image/png","image/jpeg","image/webp"].includes(file.type)){message(mid,"Use PNG, JPG or WEBP image.");return null}
+if(file.size>5*1024*1024){message(mid,"Image must be smaller than 5 MB.");return null}
+message(mid,"Uploading image...");
+const ext=file.name.split(".").pop().toLowerCase().replace(/[^a-z0-9]/g,"")||"png";
+const path=Date.now()+"-"+crypto.randomUUID()+"."+ext;
+const {error}=await supabase.storage.from("lootbaba-assets").upload(path,file,{upsert:false,contentType:file.type});
+if(error){message(mid,"Upload failed: "+error.message);return null}
+const {data}=supabase.storage.from("lootbaba-assets").getPublicUrl(path);
+message(mid,"Image uploaded successfully. Now press Save.");return data.publicUrl;
 }
 
-/* SETTINGS */
+/* SETTINGS + PAYMENT */
 async function loadSettings(){
- const {data,error}=await supabase.from("site_settings")
-  .select("*").eq("id",1).maybeSingle();
- if(error){message("settingsMessage","Settings load error: "+error.message);return;}
- settings=data;
- if(!data)return;
- $("siteName").value=data.site_name||"";
- $("tagline").value=data.tagline||"";
- $("whatsapp").value=data.whatsapp||"";
- $("announcement").value=data.announcement||"";
- $("paymentMethod").value=data.payment_method||"Fonepay";
- $("paymentAccountName").value=data.payment_account_name||"";
- $("paymentAccountNumber").value=data.payment_account_number||"";
- $("paymentQrUrl").value=data.payment_qr_url||"";
- $("logoUrl").value=data.logo_url||"";
- $("bannerUrl").value=data.banner_url||"";
- preview("qrPreview",data.payment_qr_url);
- preview("logoPreview",data.logo_url);
- preview("bannerPreview",data.banner_url);
+const {data,error}=await supabase.from("site_settings").select("*").eq("id",1).maybeSingle();
+if(error){message("settingsMessage","Settings load error: "+error.message);return}
+settings=data;if(!data)return;
+$("siteName").value=data.site_name||"";$("tagline").value=data.tagline||"";$("whatsapp").value=data.whatsapp||"";$("announcement").value=data.announcement||"";
+$("paymentMethod").value=data.payment_method||"Fonepay";$("paymentAccountName").value=data.payment_account_name||"";$("paymentAccountNumber").value=data.payment_account_number||"";
+$("paymentQrUrl").value=data.payment_qr_url||"";$("logoUrl").value=data.logo_url||"";$("bannerUrl").value=data.banner_url||"";
+preview("qrPreview",data.payment_qr_url);preview("logoPreview",data.logo_url);preview("bannerPreview",data.banner_url);
 }
-$("uploadQrBtn").addEventListener("click",async()=>{
- const url=await uploadImage($("qrFile").files[0],"qrMessage");
- if(url){$("paymentQrUrl").value=url;preview("qrPreview",url);}
-});
-$("removeQrBtn").addEventListener("click",()=>{
- $("paymentQrUrl").value="";
- $("qrFile").value="";
- preview("qrPreview","");
-});
+$("uploadQrBtn").addEventListener("click",async()=>{const u=await uploadImage($("qrFile").files[0],"qrMessage");if(u){$("paymentQrUrl").value=u;preview("qrPreview",u)}});
+$("removeQrBtn").addEventListener("click",()=>{$("paymentQrUrl").value="";$("qrFile").value="";preview("qrPreview","")});
 $("paymentQrUrl").addEventListener("input",()=>preview("qrPreview",$("paymentQrUrl").value.trim()));
-
 $("paymentForm").addEventListener("submit",async e=>{
- e.preventDefault();
- const values={
-  id:1,
-  payment_method:$("paymentMethod").value,
-  payment_account_name:$("paymentAccountName").value.trim(),
-  payment_account_number:$("paymentAccountNumber").value.trim(),
-  payment_qr_url:$("paymentQrUrl").value.trim(),
-  updated_at:new Date().toISOString()
- };
- const {error}=await supabase.from("site_settings").upsert(values,{onConflict:"id"});
- message("qrMessage",error?"Save failed: "+error.message:"Payment settings saved.");
+e.preventDefault();
+const v={id:1,payment_method:$("paymentMethod").value,payment_account_name:$("paymentAccountName").value.trim(),payment_account_number:$("paymentAccountNumber").value.trim(),payment_qr_url:$("paymentQrUrl").value.trim(),updated_at:new Date().toISOString()};
+const {error}=await supabase.from("site_settings").upsert(v,{onConflict:"id"});
+message("qrMessage",error?"Save failed: "+error.message:"Payment settings saved.");
 });
-
-/* WEBSITE SETTINGS */
-$("uploadLogoBtn").addEventListener("click",async()=>{
- const url=await uploadImage($("logoFile").files[0],"logoMessage");
- if(url){$("logoUrl").value=url;preview("logoPreview",url);}
-});
-$("uploadBannerBtn").addEventListener("click",async()=>{
- const url=await uploadImage($("bannerFile").files[0],"bannerMessage");
- if(url){$("bannerUrl").value=url;preview("bannerPreview",url);}
-});
+$("uploadLogoBtn").addEventListener("click",async()=>{const u=await uploadImage($("logoFile").files[0],"logoMessage");if(u){$("logoUrl").value=u;preview("logoPreview",u)}});
+$("uploadBannerBtn").addEventListener("click",async()=>{const u=await uploadImage($("bannerFile").files[0],"bannerMessage");if(u){$("bannerUrl").value=u;preview("bannerPreview",u)}});
 $("logoUrl").addEventListener("input",()=>preview("logoPreview",$("logoUrl").value.trim()));
 $("bannerUrl").addEventListener("input",()=>preview("bannerPreview",$("bannerUrl").value.trim()));
-
 $("settingsForm").addEventListener("submit",async e=>{
- e.preventDefault();
- const values={
-  id:1,
-  site_name:$("siteName").value.trim(),
-  tagline:$("tagline").value.trim(),
-  whatsapp:$("whatsapp").value.trim(),
-  announcement:$("announcement").value.trim(),
-  logo_url:$("logoUrl").value.trim(),
-  banner_url:$("bannerUrl").value.trim(),
-  updated_at:new Date().toISOString()
- };
- const {error}=await supabase.from("site_settings").upsert(values,{onConflict:"id"});
- message("settingsMessage",error?"Save failed: "+error.message:"Website settings saved.");
+e.preventDefault();
+const v={id:1,site_name:$("siteName").value.trim(),tagline:$("tagline").value.trim(),whatsapp:$("whatsapp").value.trim(),announcement:$("announcement").value.trim(),logo_url:$("logoUrl").value.trim(),banner_url:$("bannerUrl").value.trim(),updated_at:new Date().toISOString()};
+const {error}=await supabase.from("site_settings").upsert(v,{onConflict:"id"});
+message("settingsMessage",error?"Save failed: "+error.message:"Website settings saved.");
 });
 
 /* GAMES */
 async function loadGames(){
- const {data,error}=await supabase.from("games")
-  .select("*").order("sort_order").order("name");
- if(error){message("gamesMessage","Load error: "+error.message);return;}
- allGames=data||[];
- renderGames();
- updateGameDropdown();
+const {data,error}=await supabase.from("games").select("*").order("sort_order").order("name");
+if(error){message("gamesMessage","Load error: "+error.message);return}
+allGames=data||[];renderGames();updateGameDropdown();
 }
 function renderGames(){
- $("gamesList").innerHTML=allGames.length?allGames.map(g=>`
- <div class="item">
- <strong>${esc(g.emoji)} ${esc(g.name)}</strong>
- <span class="pill">${g.is_active?"Active":"Hidden"}</span>
- <div class="muted">Slug: ${esc(g.slug)} | ${esc(g.description)}</div>
- <div class="actions">
- <button class="secondary" data-edit-game="${esc(g.id)}">Edit</button>
- <button class="warning" data-toggle-game="${esc(g.id)}">${g.is_active?"Hide":"Show"}</button>
- <button class="danger" data-delete-game="${esc(g.id)}">Delete</button>
- </div></div>`).join(""):'<p class="muted">No games added yet.</p>';
-
- document.querySelectorAll("[data-edit-game]").forEach(b=>
-  b.addEventListener("click",()=>editGame(b.dataset.editGame)));
- document.querySelectorAll("[data-toggle-game]").forEach(b=>
-  b.addEventListener("click",()=>toggleGame(b.dataset.toggleGame)));
- document.querySelectorAll("[data-delete-game]").forEach(b=>
-  b.addEventListener("click",()=>deleteGame(b.dataset.deleteGame)));
+$("gamesList").innerHTML=allGames.length?allGames.map(g=>`<div class="item">
+<strong>${esc(g.emoji)} ${esc(g.name)}</strong> <span class="pill">${g.is_active?"Active":"Hidden"}</span>
+<div class="muted">Slug: ${esc(g.slug)} | ${esc(g.description)}</div>
+<div class="actions"><button class="secondary" data-act="editGame" data-id="${esc(g.id)}">Edit</button>
+<button class="warning" data-act="togGame" data-id="${esc(g.id)}">${g.is_active?"Hide":"Show"}</button>
+<button class="danger" data-act="delGame" data-id="${esc(g.id)}">Delete</button></div></div>`).join(""):'<p class="muted">No games added yet.</p>';
 }
 function updateGameDropdown(){
- const old=$("packageGame").value;
- $("packageGame").innerHTML='<option value="">Select Game</option>'+
- allGames.map(g=>`<option value="${esc(g.id)}">${esc(g.name)}</option>`).join("");
- if(allGames.some(g=>g.id===old))$("packageGame").value=old;
+const old=$("packageGame").value,oldF=$("packageFilter").value;
+const opts=allGames.map(g=>`<option value="${esc(g.id)}">${esc(g.name)}</option>`).join("");
+$("packageGame").innerHTML='<option value="">Select Game</option>'+opts;
+$("packageFilter").innerHTML='<option value="">All Games</option>'+opts;
+if(allGames.some(g=>g.id===old))$("packageGame").value=old;
+if(allGames.some(g=>g.id===oldF))$("packageFilter").value=oldF;
 }
-function resetGameForm(){
- $("gameForm").reset();
- $("gameEditId").value="";
- $("gameSaveBtn").textContent="Add Game";
- $("cancelGameEdit").classList.add("hidden");
-}
+function resetGameForm(){$("gameForm").reset();$("gameEditId").value="";$("gameSaveBtn").textContent="Add Game";$("cancelGameEdit").classList.add("hidden")}
 function editGame(id){
- const g=allGames.find(x=>x.id===id);if(!g)return;
- $("gameEditId").value=g.id;
- $("gameName").value=g.name;
- $("gameSlug").value=g.slug;
- $("gameEmoji").value=g.emoji||"";
- $("gameOrder").value=g.sort_order||0;
- $("gameDescription").value=g.description||"";
- $("gameSaveBtn").textContent="Save Game Changes";
- $("cancelGameEdit").classList.remove("hidden");
- window.scrollTo({top:0,behavior:"smooth"});
+const g=allGames.find(x=>x.id===id);if(!g)return;
+$("gameEditId").value=g.id;$("gameName").value=g.name;$("gameSlug").value=g.slug;$("gameEmoji").value=g.emoji||"";$("gameOrder").value=g.sort_order||0;$("gameDescription").value=g.description||"";
+$("gameSaveBtn").textContent="Save Game Changes";$("cancelGameEdit").classList.remove("hidden");window.scrollTo({top:0,behavior:"smooth"});
 }
 $("cancelGameEdit").addEventListener("click",resetGameForm);
-
 $("gameForm").addEventListener("submit",async e=>{
- e.preventDefault();
- const id=$("gameEditId").value;
- const values={
-  name:$("gameName").value.trim(),
-  slug:$("gameSlug").value.trim().toLowerCase().replace(/\s+/g,"-"),
-  emoji:$("gameEmoji").value.trim()||"🎮",
-  sort_order:Number($("gameOrder").value||0),
-  description:$("gameDescription").value.trim()
- };
- const result=id
-  ?await supabase.from("games").update(values).eq("id",id)
-  :await supabase.from("games").insert([values]);
- if(result.error){message("gamesMessage","Save failed: "+result.error.message);return;}
- message("gamesMessage","Game saved successfully.");
- resetGameForm();
- await loadGames();
+e.preventDefault();
+const id=$("gameEditId").value;
+const v={name:$("gameName").value.trim(),slug:$("gameSlug").value.trim().toLowerCase().replace(/\s+/g,"-"),emoji:$("gameEmoji").value.trim()||"🎮",sort_order:Number($("gameOrder").value||0),description:$("gameDescription").value.trim()};
+const r=id?await supabase.from("games").update(v).eq("id",id):await supabase.from("games").insert([v]);
+if(r.error){message("gamesMessage","Save failed: "+r.error.message);return}
+message("gamesMessage","Game saved successfully.");resetGameForm();await loadGames();
 });
 async function toggleGame(id){
- const g=allGames.find(x=>x.id===id);if(!g)return;
- const {error}=await supabase.from("games").update({is_active:!g.is_active}).eq("id",id);
- if(error){alert(error.message);return;}
- await loadGames();
+const g=allGames.find(x=>x.id===id);if(!g)return;
+const {error}=await supabase.from("games").update({is_active:!g.is_active}).eq("id",id);
+if(error){alert(error.message);return}await loadGames();
 }
 async function deleteGame(id){
- if(!confirm("Delete this game and all its packages?"))return;
- const {error}=await supabase.from("games").delete().eq("id",id);
- if(error){alert(error.message);return;}
- await loadGames();await loadPackages();
+if(!confirm("Delete this game and all its packages?"))return;
+const {error}=await supabase.from("games").delete().eq("id",id);
+if(error){alert(error.message);return}await loadGames();await loadPackages();
 }
 
 /* PACKAGES */
 async function loadPackages(){
- const {data,error}=await supabase.from("packages")
-  .select("*, games(name)").order("sort_order");
- if(error){message("packagesMessage","Load error: "+error.message);return;}
- allPackages=data||[];
- renderPackages();
+const {data,error}=await supabase.from("packages").select("*, games(name)").order("sort_order");
+if(error){message("packagesMessage","Load error: "+error.message);return}
+allPackages=data||[];renderPackages();
 }
 function renderPackages(){
- $("packagesList").innerHTML=allPackages.length?allPackages.map(p=>`
- <div class="item">
- <strong>${esc(p.name)}</strong>
- <span class="pill">${p.is_active?"Active":"Hidden"}</span>
- <div class="muted">Game: ${esc(p.games?.name||"Unknown")} | Price: ${p.price===null?"Not set":money(p.price)}</div>
- <div class="actions">
- <button class="secondary" data-edit-package="${esc(p.id)}">Edit</button>
- <button class="warning" data-toggle-package="${esc(p.id)}">${p.is_active?"Hide":"Show"}</button>
- <button class="danger" data-delete-package="${esc(p.id)}">Delete</button>
- </div></div>`).join(""):'<p class="muted">No packages added yet.</p>';
-
- document.querySelectorAll("[data-edit-package]").forEach(b=>
-  b.addEventListener("click",()=>editPackage(b.dataset.editPackage)));
- document.querySelectorAll("[data-toggle-package]").forEach(b=>
-  b.addEventListener("click",()=>togglePackage(b.dataset.togglePackage)));
- document.querySelectorAll("[data-delete-package]").forEach(b=>
-  b.addEventListener("click",()=>deletePackage(b.dataset.deletePackage)));
+const f=$("packageFilter").value,list=allPackages.filter(p=>!f||p.game_id===f);
+$("packagesList").innerHTML=list.length?list.map(p=>`<div class="item">
+<strong>${esc(p.name)}</strong> <span class="pill">${p.is_active?"Active":"Hidden"}</span>
+<div class="muted">Game: ${esc(p.games?.name||"Unknown")} | Price: ${p.price===null?"Not set":money(p.price)}</div>
+<div class="actions"><button class="secondary" data-act="editPkg" data-id="${esc(p.id)}">Edit</button>
+<button class="warning" data-act="togPkg" data-id="${esc(p.id)}">${p.is_active?"Hide":"Show"}</button>
+<button class="danger" data-act="delPkg" data-id="${esc(p.id)}">Delete</button></div></div>`).join(""):'<p class="muted">No packages found.</p>';
 }
-function resetPackageForm(){
- $("packageForm").reset();
- $("packageEditId").value="";
- $("packageSaveBtn").textContent="Add Package";
- $("cancelPackageEdit").classList.add("hidden");
-}
+$("packageFilter").addEventListener("change",renderPackages);
+function resetPackageForm(){$("packageForm").reset();$("packageEditId").value="";$("packageSaveBtn").textContent="Add Package";$("cancelPackageEdit").classList.add("hidden")}
 function editPackage(id){
- const p=allPackages.find(x=>x.id===id);if(!p)return;
- $("packageEditId").value=p.id;
- $("packageGame").value=p.game_id;
- $("packageName").value=p.name;
- $("packagePrice").value=p.price??"";
- $("packageOrder").value=p.sort_order||0;
- $("packageSaveBtn").textContent="Save Package Changes";
- $("cancelPackageEdit").classList.remove("hidden");
- window.scrollTo({top:0,behavior:"smooth"});
+const p=allPackages.find(x=>x.id===id);if(!p)return;
+$("packageEditId").value=p.id;$("packageGame").value=p.game_id;$("packageName").value=p.name;$("packagePrice").value=p.price??"";$("packageOrder").value=p.sort_order||0;
+$("packageSaveBtn").textContent="Save Package Changes";$("cancelPackageEdit").classList.remove("hidden");window.scrollTo({top:0,behavior:"smooth"});
 }
 $("cancelPackageEdit").addEventListener("click",resetPackageForm);
-
 $("packageForm").addEventListener("submit",async e=>{
- e.preventDefault();
- const priceText=$("packagePrice").value.trim();
- const values={
-  game_id:$("packageGame").value,
-  name:$("packageName").value.trim(),
-  price:priceText===""?null:Number(priceText),
-  sort_order:Number($("packageOrder").value||0)
- };
- if(!values.game_id){message("packagesMessage","Please select a game.");return;}
- if(priceText!==""&&(!Number.isFinite(values.price)||values.price<0)){
-  message("packagesMessage","Enter a valid price.");return;
- }
- const id=$("packageEditId").value;
- const result=id
-  ?await supabase.from("packages").update(values).eq("id",id)
-  :await supabase.from("packages").insert([values]);
- if(result.error){message("packagesMessage","Save failed: "+result.error.message);return;}
- message("packagesMessage","Package saved successfully.");
- resetPackageForm();
- await loadPackages();
+e.preventDefault();
+const pt=$("packagePrice").value.trim();
+const v={game_id:$("packageGame").value,name:$("packageName").value.trim(),price:pt===""?null:Number(pt),sort_order:Number($("packageOrder").value||0)};
+if(!v.game_id){message("packagesMessage","Please select a game.");return}
+if(pt!==""&&(!Number.isFinite(v.price)||v.price<0)){message("packagesMessage","Enter a valid price.");return}
+const id=$("packageEditId").value;
+const r=id?await supabase.from("packages").update(v).eq("id",id):await supabase.from("packages").insert([v]);
+if(r.error){message("packagesMessage","Save failed: "+r.error.message);return}
+message("packagesMessage","Package saved successfully.");resetPackageForm();await loadPackages();
 });
 async function togglePackage(id){
- const p=allPackages.find(x=>x.id===id);if(!p)return;
- const {error}=await supabase.from("packages").update({is_active:!p.is_active}).eq("id",id);
- if(error){alert(error.message);return;}
- await loadPackages();
+const p=allPackages.find(x=>x.id===id);if(!p)return;
+const {error}=await supabase.from("packages").update({is_active:!p.is_active}).eq("id",id);
+if(error){alert(error.message);return}await loadPackages();
 }
 async function deletePackage(id){
- if(!confirm("Delete this package?"))return;
- const {error}=await supabase.from("packages").delete().eq("id",id);
- if(error){alert(error.message);return;}
- await loadPackages();
+if(!confirm("Delete this package?"))return;
+const {error}=await supabase.from("packages").delete().eq("id",id);
+if(error){alert(error.message);return}await loadPackages();
 }
 
+/* CLICK / CHANGE ROUTER */
+const A={tab:go,pay:updatePayment,delOrder:deleteOrder,editGame,togGame:toggleGame,delGame:deleteGame,editPkg:editPackage,togPkg:togglePackage,delPkg:deletePackage};
+document.addEventListener("click",e=>{const b=e.target.closest("[data-act]");if(b)A[b.dataset.act]?.(b.dataset.id,b.dataset.v)});
+document.addEventListener("change",e=>{if(e.target.classList.contains("statusSelect"))updateStatus(e.target.dataset.status,e.target.value)});
+
 /* SESSION */
-const {data:sessionData}=await supabase.auth.getSession();
-if(sessionData.session?.user){
- await checkAdmin(sessionData.session.user);
-}else{
- showLogin();
-}
+const {data:sd}=await supabase.auth.getSession();
+if(sd.session?.user)await checkAdmin(sd.session.user);else showLogin();
 </script>
 </body>
 </html>
