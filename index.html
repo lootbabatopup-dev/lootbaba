@@ -386,6 +386,13 @@ $("paymentMethod").addEventListener("change",function(){
 $("fonepayBox").style.display = this.value === "Fonepay" ? "block" : "none";
 });
 
+/* MAKE A SHORT ORDER REFERENCE (shown on receipt, not read from database) */
+function makeOrderRef(){
+const t = Date.now().toString(36).toUpperCase();
+const r = Math.random().toString(36).slice(2,5).toUpperCase();
+return "LB-"+t+r;
+}
+
 /* SUBMIT ORDER */
 orderForm.addEventListener("submit",async function(e){
 e.preventDefault();
@@ -420,21 +427,21 @@ if(order.payment_method !== "Fonepay"){
 throw new Error("Please select Fonepay.");
 }
 
-/* SAVE ORDER TO SUPABASE */
-const {data,error} = await supabase
+/* SAVE ORDER TO SUPABASE (insert only - no read back) */
+const {error} = await supabase
 .from("orders")
-.insert([order])
-.select("id")
-.single();
+.insert([order]);
 
 if(error) throw error;
+
+const orderRef = makeOrderRef();
 
 /* RECEIPT */
 const receipt = $("receiptDetails");
 receipt.innerHTML = "";
 
 const rows = [
-["Order ID",data.id],
+["Order Ref",orderRef],
 ["Game",order.game],
 ["Player UID",order.player_id],
 ["Player Name",order.player_name],
@@ -461,7 +468,7 @@ receipt.appendChild(line);
 /* WHATSAPP MESSAGE */
 const message = [
 "Hello LOOTBABA Support, I need help with my order.",
-"Order ID: "+data.id,
+"Order Ref: "+orderRef,
 "Game: "+order.game,
 "Player UID: "+order.player_id,
 "Player Name: "+order.player_name,
