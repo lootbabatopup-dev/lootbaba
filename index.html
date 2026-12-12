@@ -8,91 +8,92 @@
 <meta name="description" content="LOOTBABA Nepal - Gaming Top-Up Store">
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800;900&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#060d1f;--p:#0b1633;--p2:#0f1d42;--line:#1d3a70;--blue:#2b8cff;--cyan:#22c3ff;--green:#2ee59d;--gold:#ffd166;--text:#f2f6ff;--muted:#8fa3cc;--grad:linear-gradient(100deg,#2b8cff,#22c3ff)}
+:root{--bg:#eef2fb;--card:#fff;--soft:#f4f7fd;--line:#e3e9f5;--text:#14213d;--muted:#6b7a99;--blue:#2b8cff;--cyan:#22c3ff;--navy:#0b1a40;--green:#1fb67a;--gold:#f5a524}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{background:radial-gradient(ellipse 90% 35% at 50% 0,#0f2c63,transparent 70%),var(--bg);color:var(--text);font-family:'Outfit',Arial,sans-serif;min-height:100vh;overflow-x:hidden}
-header{display:flex;justify-content:space-between;align-items:center;padding:14px 6%;background:#060d1fee;border-bottom:1px solid #12285a;position:sticky;top:0;z-index:5;backdrop-filter:blur(16px)}
-.logo{font-size:25px;font-weight:900;color:var(--cyan)}.logo span{color:#fff}
-.logo small{display:block;font-size:9px;letter-spacing:3px;margin-top:3px}
-nav a{color:var(--cyan);text-decoration:none;font-size:13px;font-weight:800}
-.hero{position:relative;overflow:hidden;text-align:center;padding:72px 18px 56px;background:radial-gradient(ellipse at 85% 20%,#164b91,transparent 45%),radial-gradient(ellipse at 10% 100%,#075a83,transparent 45%),linear-gradient(120deg,#0b1a40,#060d1f);border-bottom:1px solid var(--line)}
-.hero:before{content:"";position:absolute;width:320px;height:320px;left:50%;top:-120px;margin-left:-160px;background:radial-gradient(#22c3ff55,transparent 65%);animation:glow 4s ease-in-out infinite}
-@keyframes glow{50%{transform:scale(1.35);opacity:.6}}
-.fl{position:absolute;font-size:28px;opacity:.5;animation:fly 7s ease-in-out infinite}
-.fl:nth-child(1){left:6%;top:18%}.fl:nth-child(2){right:7%;top:12%;animation-delay:1s}.fl:nth-child(3){left:12%;bottom:12%;animation-delay:2s}.fl:nth-child(4){right:10%;bottom:16%;animation-delay:3s}
-@keyframes fly{50%{transform:translateY(-18px) rotate(12deg)}}
-.hero>*:not(.fl){position:relative}
-.tag{display:inline-block;padding:9px 16px;border-radius:30px;background:#102a50;color:var(--cyan);border:1px solid #1d5b99;font-size:12px;margin-bottom:20px;animation:bob 2.4s ease-in-out infinite}
-@keyframes bob{50%{transform:translateY(-5px)}}
-.hero h1{font-size:43px;line-height:1.12;font-weight:900}.hero h1 span{color:var(--cyan);text-shadow:0 0 28px #22c3ff88}
-.hero p{color:var(--muted);line-height:1.8;margin:16px 0 24px}
-.btn,.submit,.ok,.package button{position:relative;overflow:hidden;border:0;border-radius:12px;background:var(--grad);color:#04122b;font-weight:900;cursor:pointer;font-family:inherit;text-decoration:none;transition:.2s}
-.btn{display:inline-block;padding:14px 26px;animation:pulse 2s infinite}
-@keyframes pulse{0%{box-shadow:0 0 0 0 #22c3ff77}70%{box-shadow:0 0 0 16px transparent}100%{box-shadow:0 0 0 0 transparent}}
-.btn:after,.submit:after,.package button:after{content:"";position:absolute;top:0;left:-70%;width:40%;height:100%;background:#fff6;transform:skewX(-20deg);animation:shine 3s infinite}
-@keyframes shine{60%,100%{left:130%}}
-.btn:active,.submit:active,.package button:active{transform:scale(.96)}
-.stats{display:flex;justify-content:center;gap:10px;margin-top:30px;flex-wrap:wrap}
-.stats div{background:#0b1a38cc;border:1px solid var(--line);border-radius:14px;padding:10px 16px;font-size:11px;color:var(--muted)}.stats b{display:block;font-size:19px;color:var(--cyan)}
-.ticker{overflow:hidden;white-space:nowrap;background:#08152f;border-bottom:1px solid var(--line);padding:10px 0;font-size:12px;font-weight:800;color:var(--cyan)}
-.ticker div{display:inline-block;animation:run 24s linear infinite}
-@keyframes run{to{transform:translateX(-50%)}}
-section{padding:34px 6%}
-.heading{font-size:22px;margin-bottom:20px;font-weight:800}.heading span{color:var(--cyan)}
-.games,.packages,.steps,.quotes{display:grid;grid-template-columns:repeat(2,1fr);gap:13px}
-.game,.package,.step,.quote{background:linear-gradient(145deg,var(--p2),var(--p));border:1px solid var(--line);border-radius:18px;padding:20px 12px;text-align:center;transition:.25s}
-.game{cursor:pointer}.game:hover{border-color:var(--cyan);box-shadow:0 0 22px #22c3ff30;transform:translateY(-4px)}
-.game:active,.package:active{transform:scale(.97)}
-.emoji{font-size:34px;margin-bottom:10px;display:inline-block}.game:hover .emoji{animation:wig .5s}
-@keyframes wig{25%{transform:rotate(-14deg) scale(1.2)}75%{transform:rotate(14deg) scale(1.2)}}
-.game h3,.package h3{font-size:15px;font-weight:700}.game p{font-size:12px;color:var(--muted);margin-top:6px}
-.arrow{color:var(--cyan);font-size:12px;margin-top:12px;font-weight:800}
-.price{color:var(--cyan);font-size:18px;font-weight:800;margin-top:10px}
-.package button{width:100%;padding:12px;margin-top:14px}
-.back{background:var(--p2);border:1px solid var(--line);color:var(--cyan);padding:11px 16px;border-radius:10px;margin-bottom:18px;font-weight:800;cursor:pointer;font-family:inherit}
+body{background:var(--bg);color:var(--text);font-family:'Outfit',Arial,sans-serif;min-height:100vh;overflow-x:hidden;line-height:1.5}
 .hidden{display:none!important}
-.step b{display:block;font-size:30px;color:var(--gold)}.step h3{font-size:15px;margin:6px 0}.step p,.quote p{font-size:12px;color:var(--muted);line-height:1.7}
-.quote{text-align:left;padding:18px}.quote strong{display:block;margin-top:10px;color:var(--cyan);font-size:12px}
-.info{background:linear-gradient(145deg,var(--p2),var(--p));border:1px solid var(--line);border-radius:16px;padding:19px;line-height:2.1;color:#d1e5ff}
-details{background:var(--p);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:10px}
-summary{font-weight:800;cursor:pointer;font-size:14px}details p{margin-top:10px;color:var(--muted);font-size:13px;line-height:1.7}
-.cta{margin:10px 6% 34px;text-align:center;padding:34px 18px;border-radius:22px;border:1px solid #1d5b99;background:radial-gradient(ellipse at 50% 0,#164b91,#0b1633 70%)}
-.cta h2{font-size:26px;margin-bottom:8px}.cta p{color:var(--muted);font-size:13px;margin-bottom:18px}
-footer{text-align:center;padding:28px 15px;background:#060d1f;border-top:1px solid #12285a;color:var(--muted)}footer strong{color:var(--cyan)}footer p{font-size:12px;margin-top:8px}
-.modal{display:none;position:fixed;inset:0;background:#000d;z-index:10;overflow:auto;padding:15px}
-.modal-box{max-width:440px;margin:22px auto;padding:23px;background:linear-gradient(145deg,#0f1d42,#0b1633);border:1px solid #1d5b99;border-radius:20px;box-shadow:0 0 35px #2b8cff25}
-.close{float:right;background:#1a3158;color:#fff;border:1px solid var(--line);padding:8px 12px;border-radius:8px;cursor:pointer}
-.modal-box h2{margin:8px 0 14px}
-.summary{background:#0b1a38;border:1px solid var(--line);border-radius:13px;padding:15px;line-height:2;color:#d8e9ff;margin:14px 0}.summary strong{color:var(--cyan)}
-label{display:block;margin:15px 0 7px;font-size:13px;color:#c5d9ff;font-weight:600}
-input,select{width:100%;padding:14px;background:#060d1f;color:#fff;border:1px solid var(--line);border-radius:11px;font-size:15px;font-family:inherit;outline:none}
-input:focus,select:focus{border-color:var(--cyan);box-shadow:0 0 10px #22c3ff30}
+header{display:flex;justify-content:space-between;align-items:center;padding:12px 5%;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.logo{font-size:24px;font-weight:900;color:var(--blue)}.logo span{color:var(--navy)}
+.logo small{display:block;font-size:9px;letter-spacing:3px;margin-top:2px;color:var(--muted);font-weight:600}
+#logoImg{height:42px;max-width:170px;object-fit:contain}
+nav a{color:var(--blue);text-decoration:none;font-size:13px;font-weight:800;background:#e6f1ff;padding:9px 14px;border-radius:10px}
+.notice-bar{background:var(--blue);color:#fff;text-align:center;padding:10px 14px;font-size:13px;font-weight:600}
+.hero{position:relative;overflow:hidden;margin:18px 5%;border-radius:22px;text-align:center;padding:52px 20px 40px;color:#fff;background:radial-gradient(ellipse at 90% 10%,#1d5fb8,transparent 50%),linear-gradient(120deg,#0b1a40,#16295c)}
+.fl{position:absolute;font-size:30px;opacity:.22;animation:fly 7s ease-in-out infinite}
+.fl:nth-child(1){left:6%;top:16%}.fl:nth-child(2){right:7%;top:12%;animation-delay:1s}.fl:nth-child(3){left:10%;bottom:12%;animation-delay:2s}.fl:nth-child(4){right:9%;bottom:16%;animation-delay:3s}
+@keyframes fly{50%{transform:translateY(-14px) rotate(10deg)}}
+.hero>*:not(.fl){position:relative}
+.banner{display:block;max-width:520px;width:100%;margin:0 auto 18px;border-radius:16px}
+.tag{display:inline-block;padding:8px 16px;border-radius:30px;background:#ffffff1f;color:#bfe6ff;font-size:12px;font-weight:600;margin-bottom:18px}
+.hero h1{font-size:40px;line-height:1.15;font-weight:900}.hero h1 span{color:var(--cyan)}
+.hero p{color:#c6d4f0;line-height:1.8;margin:14px auto 24px;max-width:520px}
+.btn,.submit,.ok,.package button{border:0;border-radius:12px;background:var(--blue);color:#fff;font-weight:800;cursor:pointer;font-family:inherit;text-decoration:none;transition:.2s}
+.btn:hover,.submit:hover,.ok:hover,.package button:hover{background:#1f78e6;transform:translateY(-1px)}
+.btn{display:inline-block;padding:14px 28px;box-shadow:0 8px 20px #2b8cff55}
+.btn:active,.submit:active,.package button:active{transform:scale(.97)}
+.stats{display:flex;justify-content:center;gap:10px;margin-top:28px;flex-wrap:wrap}
+.stats div{background:#ffffff14;border:1px solid #ffffff22;border-radius:14px;padding:10px 18px;font-size:11px;color:#bcd0f2}.stats b{display:block;font-size:19px;color:#fff}
+.ticker{overflow:hidden;white-space:nowrap;background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:10px 0;font-size:12px;font-weight:800;color:var(--blue)}
+.ticker div{display:inline-block;animation:run 28s linear infinite}
+@keyframes run{to{transform:translateX(-50%)}}
+section{padding:30px 5%}
+.heading{font-size:21px;margin-bottom:18px;font-weight:800;color:var(--navy)}.heading span{color:var(--blue)}
+.games,.packages,.steps,.quotes{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.game,.package,.step,.quote{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px 12px;text-align:center;transition:.25s;box-shadow:0 2px 10px #1a2f6612}
+.game{cursor:pointer}.game:hover{border-color:var(--blue);box-shadow:0 10px 26px #2b8cff26;transform:translateY(-4px)}
+.game:active,.package:active{transform:scale(.97)}
+.emoji{width:58px;height:58px;display:grid;place-items:center;background:#e6f1ff;border-radius:16px;font-size:30px;margin:0 auto 12px}.game:hover .emoji{animation:wig .5s}
+@keyframes wig{25%{transform:rotate(-12deg) scale(1.1)}75%{transform:rotate(12deg) scale(1.1)}}
+.game h3,.package h3{font-size:15px;font-weight:700}.game p{font-size:12px;color:var(--muted);margin-top:4px}
+.arrow{color:var(--blue);font-size:12px;margin-top:12px;font-weight:800}
+.price{color:var(--blue);font-size:19px;font-weight:800;margin-top:10px}
+.package button{width:100%;padding:12px;margin-top:14px}
+.back{background:#fff;border:1px solid var(--line);color:var(--blue);padding:11px 16px;border-radius:10px;margin-bottom:18px;font-weight:800;cursor:pointer;font-family:inherit}
+.step b{display:grid;place-items:center;width:42px;height:42px;margin:0 auto 6px;border-radius:50%;background:var(--blue);color:#fff;font-size:18px}.step h3{font-size:15px;margin:6px 0}.step p,.quote p{font-size:13px;color:var(--muted);line-height:1.7}
+.quote{text-align:left;padding:18px}.quote strong{display:block;margin-top:10px;color:var(--blue);font-size:12px}
+.info{background:#fff;border:1px solid var(--line);border-radius:16px;padding:19px;line-height:2.1;color:#2a3d63;box-shadow:0 2px 10px #1a2f6612}
+details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:10px}
+summary{font-weight:700;cursor:pointer;font-size:14px}details p{margin-top:10px;color:var(--muted);font-size:13px;line-height:1.7}
+.cta{margin:10px 5% 30px;text-align:center;padding:34px 18px;border-radius:22px;color:#fff;background:radial-gradient(ellipse at 50% 0,#1d5fb8,transparent 70%),linear-gradient(120deg,#0b1a40,#16295c)}
+.cta h2{font-size:26px;margin-bottom:8px}.cta p{color:#c6d4f0;font-size:13px;margin-bottom:18px}
+footer{text-align:center;padding:28px 15px;background:var(--navy);color:#9db2d9}footer strong{color:#fff}footer p{font-size:12px;margin-top:8px}.waNum{color:inherit}
+.modal{display:none;position:fixed;inset:0;background:#0b1a40b3;z-index:10;overflow:auto;padding:15px}
+.modal-box{max-width:440px;margin:22px auto;padding:23px;background:#fff;color:var(--text);border-radius:20px;box-shadow:0 20px 50px #0b1a4040}
+.close{float:right;background:var(--soft);color:var(--text);border:1px solid var(--line);padding:8px 12px;border-radius:8px;cursor:pointer}
+.modal-box h2{margin:8px 0 14px;color:var(--navy)}
+.summary{background:var(--soft);border:1px solid var(--line);border-radius:13px;padding:15px;line-height:2;color:#2a3d63;margin:14px 0}.summary strong{color:var(--blue)}
+label{display:block;margin:15px 0 7px;font-size:13px;color:#42557a;font-weight:600}
+input,select{width:100%;padding:13px;background:#fff;color:var(--text);border:1px solid #d5deef;border-radius:11px;font-size:15px;font-family:inherit;outline:none}
+input:focus,select:focus{border-color:var(--blue);box-shadow:0 0 0 3px #2b8cff22}
+input[readonly]{background:var(--soft)}
 .submit,.ok{width:100%;padding:15px;margin-top:22px;font-size:15px}.submit:disabled{opacity:.55}
 .small{text-align:center;color:var(--muted);font-size:11px;margin-top:12px}
-.payment-box{display:none;background:#08152f;border:1px solid var(--line);border-radius:14px;padding:16px;margin-top:15px;text-align:center}
-.qr-img{display:block;width:100%;max-width:240px;margin:12px auto 6px;border-radius:12px;background:#fff;image-rendering:pixelated}
-.store{font-weight:900;color:#fff;font-size:15px}.notice{font-size:11px;color:var(--muted);line-height:1.7;margin-top:10px}
+.payment-box{display:none;background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:16px;margin-top:15px;text-align:center}
+.qr-img{display:block;width:100%;max-width:240px;margin:12px auto 6px;border-radius:12px;background:#fff;border:1px solid var(--line);image-rendering:pixelated}
+.store{font-weight:800;color:var(--navy);font-size:15px}.notice{font-size:12px;color:var(--muted);line-height:1.7;margin-top:10px}
 .success-icon{font-size:55px;text-align:center;margin:10px}.success-title{text-align:center;color:var(--green);font-size:24px;margin:10px 0}.success-sub{text-align:center;color:var(--muted);font-size:13px}
-.receipt{background:#0b1a38;border:1px solid var(--line);border-radius:12px;padding:15px;margin-top:20px;font-size:13px;overflow-wrap:anywhere}
-.receipt-row{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid #ffffff12;padding:6px 0}.receipt-row span:first-child{color:var(--muted)}.receipt-row strong{text-align:right;color:var(--cyan)}
-.support-link{display:inline-block;margin-top:12px;color:var(--cyan);text-decoration:none;font-size:13px;font-weight:800}
-.wa{position:fixed;right:18px;bottom:20px;z-index:20;display:flex;align-items:center;gap:9px;padding:12px 17px;background:#25D366;color:#062b16;border-radius:50px;text-decoration:none;font-size:14px;font-weight:900;box-shadow:0 5px 22px #25d36655;animation:bob 2.6s ease-in-out infinite}
-@media(min-width:650px){.games{grid-template-columns:repeat(3,1fr)}.packages{grid-template-columns:repeat(4,1fr)}.steps{grid-template-columns:repeat(3,1fr)}.quotes{grid-template-columns:repeat(3,1fr)}.hero h1{font-size:58px}}
+.receipt{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:15px;margin-top:20px;font-size:13px;overflow-wrap:anywhere}
+.receipt-row{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding:6px 0}.receipt-row span:first-child{color:var(--muted)}.receipt-row strong{text-align:right;color:var(--navy)}
+.support-link{display:inline-block;margin-top:12px;color:var(--blue);text-decoration:none;font-size:13px;font-weight:800}
+.wa{position:fixed;right:18px;bottom:20px;z-index:20;display:flex;align-items:center;gap:9px;padding:12px 17px;background:#25D366;color:#062b16;border-radius:50px;text-decoration:none;font-size:14px;font-weight:800;box-shadow:0 6px 20px #25d36655}
+@media(min-width:650px){.games{grid-template-columns:repeat(3,1fr)}.packages{grid-template-columns:repeat(4,1fr)}.steps,.quotes{grid-template-columns:repeat(3,1fr)}.hero h1{font-size:54px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
 </head>
 <body>
 <a class="wa" href="https://wa.me/9779716384808?text=Hello%20LOOTBABA%20Support%2C%20I%20need%20help%20with%20my%20order." target="_blank" rel="noopener noreferrer">☏ WhatsApp Support</a>
 
-<header><div class="logo">LOOT<span>BABA</span><small>GAME KA BABA!</small></div><nav><a href="#gamesSection" onclick="showGames()">GAMES ↗</a></nav></header>
+<header><div class="logo"><img id="logoImg" class="hidden" alt="Logo"><div id="logoText">LOOT<span>BABA</span><small>GAME KA BABA!</small></div></div><nav><a href="#gamesSection" onclick="showGames()">GAMES ↗</a></nav></header>
+<div id="notice" class="notice-bar hidden"></div>
 
 <div class="hero">
 <span class="fl">💎</span><span class="fl">🔥</span><span class="fl">🎮</span><span class="fl">⚡</span>
-<div class="tag">🪔 BABA JI KA LOOT DARBAR</div>
-<h1>LOOT KARO,<br>GAME <span>KHELO!</span></h1>
-<p>Diamond, UC aur coins ka asli adda.<br>Baba ne bola: "Top-up lo, tension mat lo!" 😎</p>
-<a class="btn" href="#gamesSection" onclick="showGames()">LOOT SHURU KARO ⚡</a>
+<img id="bannerImg" class="banner hidden" alt="Banner">
+<div class="tag">🎮 TRUSTED GAMING TOP-UP</div>
+<h1>Top-Up Karo,<br>Game <span>Jeeto!</span></h1>
+<p>Free Fire, PUBG, Mobile Legends aur 14+ games ke Diamonds, UC aur Coins. Fast, safe aur WhatsApp support ke saath.</p>
+<a class="btn" href="#gamesSection" onclick="showGames()">ORDER SHURU KARO →</a>
 <div class="stats"><div><b>14+</b>Games</div><div><b>24/7</b>WhatsApp Help</div><div><b>Fast</b>Delivery</div></div>
 </div>
 <div class="ticker"><div>⚡ FAST TOP-UP &nbsp;•&nbsp; 💎 DIAMONDS &nbsp;•&nbsp; 🎯 UC &nbsp;•&nbsp; 🔥 FREE FIRE &nbsp;•&nbsp; 😎 BABA APPROVED &nbsp;•&nbsp; 💬 WHATSAPP SUPPORT &nbsp;•&nbsp; ⚡ FAST TOP-UP &nbsp;•&nbsp; 💎 DIAMONDS &nbsp;•&nbsp; 🎯 UC &nbsp;•&nbsp; 🔥 FREE FIRE &nbsp;•&nbsp; 😎 BABA APPROVED &nbsp;•&nbsp; 💬 WHATSAPP SUPPORT &nbsp;•&nbsp;</div></div>
@@ -126,9 +127,9 @@ input:focus,select:focus{border-color:var(--cyan);box-shadow:0 0 10px #22c3ff30}
 <div class="cta"><h2>Ready ho, Lootera? 🏴‍☠️</h2><p>Game chuno, package pakdo, baaki Baba sambhal lega.</p><a class="btn" href="#gamesSection" onclick="showGames()">ABHI ORDER KARO 🚀</a></div>
 
 <section><h2 class="heading">CUSTOMER <span>SUPPORT 💬</span></h2>
-<div class="info">Need help with an order or payment?<br>Contact LOOTBABA on WhatsApp:<br><strong style="color:var(--cyan)">+977 9716384808</strong><br><a class="support-link" href="https://wa.me/9779716384808?text=Hello%20LOOTBABA%20Support" target="_blank" rel="noopener noreferrer">CHAT WITH SUPPORT →</a></div></section>
+<div class="info">Need help with an order or payment?<br>Contact LOOTBABA on WhatsApp:<br><strong class="waNum" style="color:var(--cyan)">+977 9716384808</strong><br><a class="support-link" href="https://wa.me/9779716384808?text=Hello%20LOOTBABA%20Support" target="_blank" rel="noopener noreferrer">CHAT WITH SUPPORT →</a></div></section>
 
-<footer><strong>LOOTBABA — GAME KA BABA!</strong><p>WhatsApp Support: +977 9716384808</p><p>© 2026 LOOTBABA. All Rights Reserved.</p></footer>
+<footer><strong>LOOTBABA — GAME KA BABA!</strong><p>WhatsApp Support: <span class="waNum">+977 9716384808</span></p><p>© 2026 LOOTBABA. All Rights Reserved.</p></footer>
 
 <div class="modal" id="checkout"><div class="modal-box">
 <button class="close" onclick="closeCheckout()">✕</button>
@@ -139,13 +140,13 @@ input:focus,select:focus{border-color:var(--cyan);box-shadow:0 0 10px #22c3ff30}
 <label>In-Game Name</label><input id="playerName" required placeholder="Enter your game name">
 <label>Your WhatsApp Number</label><input id="whatsapp" type="tel" required placeholder="98XXXXXXXX" pattern="[0-9+ ]{8,16}">
 <label>Payment Method</label>
-<select id="paymentMethod" required><option value="">Select Payment Method</option><option value="Fonepay">Fonepay</option></select>
+<select id="paymentMethod" required><option value="">Select Payment Method</option><option id="pmOpt" value="Fonepay">Fonepay</option></select>
 <div class="payment-box" id="fonepayBox">
-<strong style="color:var(--cyan)">FONEPAY PAYMENT</strong>
-<img class="qr-img" alt="Fonepay QR" src="data:image/png;base64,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">
-<div class="store">R. I. General Store</div>
+<strong id="payTitle" style="color:var(--cyan)">FONEPAY PAYMENT</strong>
+<img id="qrImg" class="qr-img" alt="Payment QR" src="data:image/png;base64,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">
+<div class="store" id="storeName">R. I. General Store</div><div class="notice" id="acctNo"></div>
 <p class="notice">Scan this QR with your Fonepay / mobile banking app, pay the exact amount, then enter the transaction code below.</p>
-<a class="support-link" href="data:image/png;base64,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" download="lootbaba-fonepay-qr.png">⬇ SAVE QR</a><br>
+<a id="qrDl" class="support-link" href="data:image/png;base64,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" download="lootbaba-fonepay-qr.png" target="_blank" rel="noopener noreferrer">⬇ SAVE QR</a><br>
 <a class="support-link" href="https://wa.me/9779716384808?text=Hello%20LOOTBABA%2C%20please%20help%20me%20with%20Fonepay%20payment." target="_blank" rel="noopener noreferrer">PAYMENT HELP →</a>
 </div>
 <label>Amount Paid (NPR)</label><input id="amountPaid" type="number" min="1" step="1" required placeholder="Enter amount paid">
@@ -167,11 +168,11 @@ input:focus,select:focus{border-color:var(--cyan);box-shadow:0 0 10px #22c3ff30}
 <script type="module">
 import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
 const supabase = createClient("https://kxblpdzyunuzvqzleocb.supabase.co","sb_publishable_B7scxO-tGqC7asmYZLg98g_QqqiayfP");
-const SUPPORT="9779716384808";
+let SUPPORT="9779716384808",PM="Fonepay";
 
-const games=[["Free Fire","🔥","Diamonds & Membership"],["PUBG Mobile","🎯","UC & Royale Pass"],["Mobile Legends","⚔️","Diamonds & Pass"],["Call of Duty Mobile","🎖️","CP & Battle Pass"],["Blood Strike","💥","Gold & Pass"],["Roblox","🧱","Robux"],["Genshin Impact","🌟","Genesis Crystals"],["TikTok","🎵","Coins"],["Valorant","🔫","VP Points"],["eFootball","⚽","eFootball Coins"],["Honor of Kings","👑","Tokens"],["Clash of Clans","🏰","Gems"],["Clash Royale","🛡️","Gems & Pass"],["Stumble Guys","🏃","Gems & Tokens"]];
+let games=[["Free Fire","🔥","Diamonds & Membership"],["PUBG Mobile","🎯","UC & Royale Pass"],["Mobile Legends","⚔️","Diamonds & Pass"],["Call of Duty Mobile","🎖️","CP & Battle Pass"],["Blood Strike","💥","Gold & Pass"],["Roblox","🧱","Robux"],["Genshin Impact","🌟","Genesis Crystals"],["TikTok","🎵","Coins"],["Valorant","🔫","VP Points"],["eFootball","⚽","eFootball Coins"],["Honor of Kings","👑","Tokens"],["Clash of Clans","🏰","Gems"],["Clash Royale","🛡️","Gems & Pass"],["Stumble Guys","🏃","Gems & Tokens"]];
 /* [name, price] - price null = "to be confirmed" */
-const P={
+let P={
 "Free Fire":[["100 Diamonds",120],["210 Diamonds"],["310 Diamonds",350],["520 Diamonds",580],["1060 Diamonds",1150],["2180 Diamonds"],["Weekly Membership"],["Monthly Membership"],["Level Up Pass"]],
 "PUBG Mobile":[["60 UC"],["325 UC"],["660 UC"],["1800 UC"],["3850 UC"],["8100 UC"],["Royale Pass"]],
 "Mobile Legends":[["86 Diamonds"],["172 Diamonds"],["257 Diamonds"],["706 Diamonds"],["Weekly Diamond Pass"]],
@@ -191,7 +192,8 @@ let cg="",cp="",cprice=null;
 const $=id=>document.getElementById(id), form=$("orderForm");
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e};
 
-games.forEach(([n,em,d])=>{const c=el("div","game");c.append(el("div","emoji",em),el("h3","",n),el("p","",d),el("div","arrow","VIEW PACKAGES →"));c.onclick=()=>showPackages(n);$("gameList").append(c)});
+function renderGames(){$("gameList").innerHTML="";games.forEach(([n,em,d])=>{const c=el("div","game");c.append(el("div","emoji",em),el("h3","",n),el("p","",d),el("div","arrow","VIEW PACKAGES →"));c.onclick=()=>showPackages(n);$("gameList").append(c)})}
+renderGames();
 
 window.showGames=()=>{$("gamesSection").classList.remove("hidden");$("packagesSection").classList.add("hidden");$("gamesSection").scrollIntoView({behavior:"smooth"})};
 
@@ -199,7 +201,7 @@ function showPackages(g){
 cg=g;$("gamesSection").classList.add("hidden");$("packagesSection").classList.remove("hidden");
 $("packageHeading").textContent=g.toUpperCase()+" PACKAGES";
 const l=$("packageList");l.innerHTML="";
-P[g].forEach(([n,pr=null])=>{const c=el("div","package");const b=el("button","","SELECT PACKAGE");b.type="button";b.onclick=()=>openCheckout(g,n,pr);c.append(el("h3","",n),el("div","price",pr===null?"Price to be confirmed":"NPR "+pr),b);l.append(c)});
+(P[g]||[]).forEach(([n,pr=null])=>{const c=el("div","package");const b=el("button","","SELECT PACKAGE");b.type="button";b.onclick=()=>openCheckout(g,n,pr);c.append(el("h3","",n),el("div","price",pr===null?"Price to be confirmed":"NPR "+pr),b);l.append(c)});
 $("packagesSection").scrollIntoView({behavior:"smooth"});
 }
 
@@ -210,7 +212,7 @@ form.reset();$("amountPaid").value=pr===null?"":pr;$("amountPaid").readOnly=pr!=
 $("fonepayBox").style.display="none";$("checkout").style.display="block";
 }
 window.closeCheckout=()=>{$("checkout").style.display="none"};
-$("paymentMethod").onchange=function(){$("fonepayBox").style.display=this.value==="Fonepay"?"block":"none"};
+$("paymentMethod").onchange=function(){$("fonepayBox").style.display=this.value&&this.value===PM?"block":"none"};
 
 const ref=()=>"LB-"+Date.now().toString(36).toUpperCase()+Math.random().toString(36).slice(2,5).toUpperCase();
 
@@ -221,7 +223,7 @@ try{
 const o={game:cg,package_name:cp,amount:Number($("amountPaid").value),player_id:$("playerId").value.trim(),player_name:$("playerName").value.trim(),whatsapp:$("whatsapp").value.trim(),payment_method:$("paymentMethod").value,payment_reference:$("transactionCode").value.trim()};
 if(!o.game||!o.package_name||!o.player_id||!o.player_name||!o.whatsapp||!o.payment_method||!o.payment_reference||!Number.isFinite(o.amount)||o.amount<=0)throw new Error("Please fill all fields correctly.");
 if(cprice!==null&&o.amount!==cprice)throw new Error("Please enter the exact package price.");
-if(o.payment_method!=="Fonepay")throw new Error("Please select Fonepay.");
+if(o.payment_method!==PM)throw new Error("Please select "+PM+".");
 
 const {error}=await supabase.from("orders").insert([o]);
 if(error)throw error;
@@ -239,6 +241,40 @@ closeCheckout();$("successModal").style.display="block";form.reset();$("fonepayB
 console.error(err);alert("Order could not be submitted: "+(err.message||"Please try again."));
 }finally{sb.disabled=false;sb.textContent="SUBMIT ORDER 🚀"}
 });
+
+
+/* LIVE DATA FROM ADMIN DASHBOARD (falls back to built-in data if unavailable) */
+async function loadLive(){
+try{
+const [s,g,p]=await Promise.all([
+supabase.from("site_settings").select("*").eq("id",1).maybeSingle(),
+supabase.from("games").select("*").eq("is_active",true).order("sort_order").order("name"),
+supabase.from("packages").select("*").eq("is_active",true).order("sort_order")]);
+const st=s.data;
+if(location.hash==="#debug")alert("settings: "+(s.error?s.error.message:s.data?"OK, logo="+(s.data.logo_url?"yes":"no")+", qr="+(s.data.payment_qr_url?"yes":"no"):"EMPTY (no row / no permission)")+"\ngames: "+(g.error?g.error.message:(g.data||[]).length)+"\npackages: "+(p.error?p.error.message:(p.data||[]).length));
+if(st){
+const nm=(st.site_name||"").trim(),tg=(st.tagline||"").trim();
+document.title=(nm||"LOOTBABA")+" | "+(tg||"Game Ka Baba!");
+if(st.logo_url){$("logoImg").src=st.logo_url;$("logoImg").classList.remove("hidden");$("logoText").classList.add("hidden")}
+else if(nm){const t=$("logoText");t.textContent=nm;if(tg)t.append(el("small","",tg))}
+if(st.banner_url){$("bannerImg").src=st.banner_url;$("bannerImg").classList.remove("hidden")}
+if(st.announcement){$("notice").textContent=st.announcement;$("notice").classList.remove("hidden")}
+const wa=String(st.whatsapp||"").replace(/\D/g,"");
+if(wa){SUPPORT=wa;document.querySelectorAll('a[href*="wa.me/9779716384808"]').forEach(a=>a.href=a.href.replace("9779716384808",wa));document.querySelectorAll(".waNum").forEach(x=>x.textContent="+"+wa)}
+if(st.payment_method){PM=st.payment_method;$("pmOpt").value=PM;$("pmOpt").textContent=PM;$("payTitle").textContent=PM.toUpperCase()+" PAYMENT"}
+if(st.payment_qr_url){$("qrImg").src=st.payment_qr_url;$("qrDl").href=st.payment_qr_url}
+if(st.payment_account_name)$("storeName").textContent=st.payment_account_name;
+if(st.payment_account_number)$("acctNo").textContent="Account / Phone: "+st.payment_account_number;
+}
+if(g.data&&g.data.length){
+games=g.data.map(x=>[x.name,x.emoji||"🎮",x.description||""]);
+const names=Object.fromEntries(g.data.map(x=>[x.id,x.name])),by={};
+(p.data||[]).forEach(k=>{const n=names[k.game_id];if(n)(by[n]=by[n]||[]).push([k.name,k.price===null?undefined:Number(k.price)])});
+P=by;renderGames();
+}
+}catch(err){console.error("Live data error",err)}
+}
+loadLive();
 
 window.finishOrder=()=>{$("successModal").style.display="none";showGames()};
 $("checkout").onclick=function(e){if(e.target===this)closeCheckout()};
