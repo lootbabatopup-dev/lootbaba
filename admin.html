@@ -8,51 +8,59 @@
 <title>LOOTBABA | Control Center</title>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800;900&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#060d1f;--p:#0b1633;--p2:#0f1d42;--line:#1d3a70;--cyan:#22c3ff;--blue:#2b8cff;--green:#2ee59d;--text:#f2f6ff;--muted:#8fa3cc;--grad:linear-gradient(100deg,#2b8cff,#22c3ff)}
+:root{--bg:#eef2fb;--card:#fff;--soft:#f4f7fd;--line:#e3e9f5;--text:#14213d;--muted:#6b7a99;--blue:#2b8cff;--cyan:#22c3ff;--green:#1fb67a;--amber:#f5a524;--red:#ef4444}
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:radial-gradient(ellipse 80% 30% at 60% 0,#0f2c63,transparent 70%),var(--bg);color:var(--text);font-family:Outfit,Arial,sans-serif;min-height:100vh}
+body{background:var(--bg);color:var(--text);font-family:Outfit,Arial,sans-serif;min-height:100vh;line-height:1.5}
 .hidden{display:none!important}
 .muted{color:var(--muted);font-size:13px}
-.message{font-size:13px;color:#ffbd64;margin:10px 0;overflow-wrap:anywhere}
-.help{font-size:12px;color:var(--muted);line-height:1.7;margin:8px 0}
-/* layout */
-.side{position:fixed;left:0;top:0;bottom:0;width:250px;background:linear-gradient(180deg,#0b1a40,#07122b);border-right:1px solid var(--line);padding:18px 14px;display:flex;flex-direction:column;z-index:30;transition:.25s}
-.brand{font-size:22px;font-weight:900;color:var(--cyan);padding:4px 8px 2px}.brand span{color:#fff}
-.side small{display:block;font-size:9px;letter-spacing:3px;color:var(--cyan);padding:0 8px 18px}
-.nav{display:flex;flex-direction:column;gap:6px;flex:1;overflow:auto}
-.nav button{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:transparent;color:#b9d4ed;border:1px solid transparent;padding:12px 12px;border-radius:12px;font:inherit;font-weight:700;cursor:pointer;transition:.2s}
-.nav button:hover{background:#12285a}
-.nav button.active{background:var(--grad);color:#04122b;box-shadow:0 0 18px #22c3ff40}
-.nav .badge{margin-left:auto;background:#ef4444;color:#fff;border-radius:20px;font-size:11px;padding:2px 8px}
-.main{margin-left:250px;padding:18px 22px 60px}
-.topbar{display:flex;align-items:center;gap:12px;margin-bottom:18px}
-.topbar h2{font-size:22px;flex:1}
-.burger{display:none;background:var(--p2);border:1px solid var(--line);color:var(--cyan);width:42px;height:42px;border-radius:10px;font-size:20px}
-.overlay{display:none;position:fixed;inset:0;background:#000a;z-index:20}
-@media(max-width:900px){.side{transform:translateX(-100%)}.side.open{transform:none}.overlay.show{display:block}.main{margin-left:0;padding:14px 12px 60px}.burger{display:block}}
-/* ui */
-.card,.stat,.item{background:linear-gradient(145deg,var(--p2),var(--p));border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:16px}
-.item{background:#0a1929;padding:14px;margin:10px 0;border-radius:12px}.item strong{color:var(--cyan)}
-.card h3{margin-bottom:14px}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-.stat{margin:0;position:relative;overflow:hidden}.stat:after{content:"";position:absolute;right:-20px;top:-20px;width:70px;height:70px;background:radial-gradient(#22c3ff33,transparent 70%)}
-.stat strong{display:block;font-size:26px;margin-top:6px;color:var(--cyan)}
-@media(max-width:700px){.grid{grid-template-columns:repeat(2,1fr)}.grid2{grid-template-columns:1fr}.stat strong{font-size:20px}}
-label{display:block;font-size:13px;color:#c5d9ff;font-weight:600;margin-top:12px}
-input,select,textarea{width:100%;padding:12px;margin-top:6px;background:#060d1f;border:1px solid var(--line);color:#fff;border-radius:10px;font:inherit;outline:none}
-input:focus,select:focus,textarea:focus{border-color:var(--cyan);box-shadow:0 0 10px #22c3ff30}
-textarea{min-height:85px;resize:vertical}
-button{border:0;border-radius:10px;padding:10px 14px;font:inherit;font-weight:800;cursor:pointer;margin:3px;transition:.15s}
-button:active{transform:scale(.96)}
-.primary{background:var(--grad);color:#04122b}.success{background:#16a36a;color:#fff}.danger{background:#ef4444;color:#fff}.warning{background:#d69b27;color:#171000}.secondary{background:#263b54;color:#fff}
-.pill{display:inline-block;padding:4px 10px;border-radius:20px;background:#263b54;font-size:11px;font-weight:700}
-.pill.Verified,.pill.Completed{background:#0f5c3e;color:#7dffc8}.pill.Rejected{background:#5c1f1f;color:#ffb0b0}.pill.Pending,.pill.Unverified{background:#5c4a14;color:#ffd98a}
-.table-wrap{overflow-x:auto}
-table{width:100%;border-collapse:collapse;min-width:820px}
-th,td{text-align:left;padding:12px;border-bottom:1px solid #24364b;font-size:13px;vertical-align:top}th{color:#8fc9e9}
-.actions{display:flex;gap:4px;flex-wrap:wrap;margin-top:8px}.actions button{font-size:11px;padding:8px 10px}
-.preview{max-width:200px;max-height:200px;object-fit:contain;background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px;margin:10px 0;display:block}
-.login{max-width:430px;margin:70px auto}
+.message{font-size:13px;color:#c26a00;margin:10px 0;overflow-wrap:anywhere}
+.help{font-size:13px;color:var(--muted);line-height:1.7;margin:6px 0 14px}
+.side{position:fixed;left:0;top:0;bottom:0;width:240px;background:linear-gradient(180deg,#0b1a40,#07122b);padding:20px 12px;display:flex;flex-direction:column;z-index:30;transition:transform .25s}
+.brand{font-size:21px;font-weight:900;color:var(--cyan);padding:2px 10px}.brand span{color:#fff}
+.side small{display:block;font-size:10px;letter-spacing:2px;color:#8fa3cc;padding:2px 10px 20px}
+.nav{display:flex;flex-direction:column;gap:3px;flex:1;overflow:auto}
+.nav button{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:none;color:#b7c8e6;border:0;border-left:3px solid transparent;padding:13px 12px;border-radius:0 10px 10px 0;font:inherit;font-weight:600;cursor:pointer;margin:0}
+.nav button:hover{background:#13245a}.nav button.active{background:#16295c;color:#fff;border-left-color:var(--cyan)}
+.nav .badge{margin-left:auto;background:#ef4444;color:#fff;border-radius:20px;font-size:11px;padding:1px 8px}
+.side .muted{color:#8fa3cc}
+.main{margin-left:240px}
+.main>.panel{margin:22px 26px}
+.topbar{display:flex;align-items:center;gap:12px;background:#fff;border-bottom:1px solid var(--line);padding:14px 26px;position:sticky;top:0;z-index:10}
+.topbar h2{font-size:21px;font-weight:700;flex:1}
+.burger{display:none;background:var(--soft);border:1px solid var(--line);color:var(--text);width:42px;height:42px;border-radius:12px;font-size:19px;margin:0}
+.overlay{display:none;position:fixed;inset:0;background:#0008;z-index:20}
+@media(max-width:900px){.side{transform:translateX(-100%)}.side.open{transform:none}.overlay.show{display:block}.main{margin-left:0}.topbar{padding:12px 14px}.main>.panel{margin:14px 12px}.burger{display:block}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:18px;box-shadow:0 2px 10px #1a2f6612}
+.card h3{font-size:16px;font-weight:700;margin-bottom:14px}
+.item{background:var(--soft);border-radius:12px;padding:14px;margin:10px 0}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:18px}.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.cols{display:grid;grid-template-columns:3fr 2fr;gap:18px}.cols.eq{grid-template-columns:1fr 1fr}
+.cols .card{margin-bottom:18px}
+.stat{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:0 2px 10px #1a2f6612}
+.stat strong{display:block;font-size:24px;font-weight:700}
+.ic{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;font-size:22px;background:#e6f1ff;flex:none}
+@media(max-width:800px){.grid{grid-template-columns:repeat(2,1fr);gap:10px}.grid2,.cols,.cols.eq{grid-template-columns:1fr}.stat{padding:12px}.stat strong{font-size:19px}.ic{width:38px;height:38px;font-size:18px}.card{padding:16px}}
+label{display:block;font-size:13px;color:#42557a;font-weight:600;margin-top:14px}
+input,select,textarea{width:100%;padding:12px 13px;margin-top:6px;background:#fff;border:1px solid #d5deef;color:var(--text);border-radius:12px;font:inherit;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px #2b8cff22}
+textarea{min-height:90px;resize:vertical}
+button{border:0;border-radius:12px;padding:11px 16px;font:inherit;font-weight:700;cursor:pointer;margin:4px 4px 4px 0}
+button:active{opacity:.8}
+.primary{background:var(--blue);color:#fff}.success{background:#e3f8ef;color:#12875c}.danger{background:#fdeaea;color:#d33a3a}.warning{background:#fff3dc;color:#b87400}.secondary{background:var(--soft);color:#2a3d63;border:1px solid var(--line)}
+.pill{display:inline-block;padding:3px 10px;border-radius:20px;background:var(--soft);font-size:12px;font-weight:600;color:#42557a}
+.pill.Verified,.pill.Completed{background:#e3f8ef;color:#12875c}.pill.Rejected{background:#fdeaea;color:#d33a3a}.pill.Pending,.pill.Unverified{background:#fff3dc;color:#b87400}
+.actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}.actions button,.actions a button{font-size:13px;padding:9px 13px;margin:0}
+.preview{max-width:200px;max-height:200px;object-fit:contain;background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px;margin:12px 0;display:block}
+.orders{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+@media(max-width:800px){.orders{grid-template-columns:1fr}}
+.order{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;box-shadow:0 2px 8px #1a2f6610}
+.o-head{display:flex;justify-content:space-between;gap:10px;font-size:15px}.o-amt{color:var(--blue);white-space:nowrap}
+.o-sub{font-size:12px;color:var(--muted);margin:2px 0 12px;overflow-wrap:anywhere}
+.o-row{display:flex;gap:8px;font-size:13px;padding:5px 0;border-top:1px solid var(--line);overflow-wrap:anywhere}.o-row span{color:var(--muted);min-width:78px}
+.o-foot{display:flex;align-items:center;gap:10px;margin-top:12px}.o-foot select{margin:0;flex:1;padding:10px}
+.donut{display:flex;align-items:center;gap:18px;flex-wrap:wrap;justify-content:center}.lg{font-size:13px;margin:6px 0;display:flex;align-items:center;gap:8px}.lg i{width:11px;height:11px;border-radius:50%;display:inline-block}.lg b{margin-left:4px}
+.hb{margin:12px 0}.hl{display:flex;justify-content:space-between;font-size:13px;margin-bottom:5px;gap:10px}.ht{height:8px;background:var(--soft);border-radius:8px;overflow:hidden}.ht div{height:100%;border-radius:8px}
+.login{max-width:420px;margin:70px auto}.login .brand span{color:var(--text)}
 </style>
 </head>
 <body>
@@ -74,6 +82,7 @@ th,td{text-align:left;padding:12px;border-bottom:1px solid #24364b;font-size:13p
 <nav class="nav">
 <button data-act="tab" data-id="homePanel" class="active">🏠 Dashboard</button>
 <button data-act="tab" data-id="ordersPanel">📦 Orders <span class="badge hidden" id="pendBadge">0</span></button>
+<button data-act="tab" data-id="reportsPanel">📊 Reports</button>
 <button data-act="tab" data-id="paymentPanel">💳 Payment &amp; QR</button>
 <button data-act="tab" data-id="gamesPanel">🎮 Games</button>
 <button data-act="tab" data-id="packagesPanel">💎 Packages &amp; Prices</button>
@@ -87,26 +96,42 @@ th,td{text-align:left;padding:12px;border-bottom:1px solid #24364b;font-size:13p
 <div class="topbar">
 <button class="burger" id="burger">☰</button>
 <h2 id="pageTitle">Dashboard</h2>
-<button class="primary" id="refreshBtn">⟳ Refresh</button>
+<button class="primary" id="refreshBtn">Refresh</button>
 </div>
 
 <!-- HOME -->
 <section id="homePanel" class="panel">
 <div class="grid">
-<div class="stat"><span class="muted">Total Orders</span><strong id="totalOrders">0</strong></div>
-<div class="stat"><span class="muted">Today's Orders</span><strong id="todayOrders">0</strong></div>
-<div class="stat"><span class="muted">Pending Orders</span><strong id="pendingOrders">0</strong></div>
-<div class="stat"><span class="muted">Completed Orders</span><strong id="completedOrders">0</strong></div>
-<div class="stat"><span class="muted">Unverified Payments</span><strong id="unverified">0</strong></div>
-<div class="stat"><span class="muted">Verified Revenue</span><strong id="revenue">NPR 0</strong></div>
+<div class="stat"><div class="ic">📦</div><div><span class="muted">Total Orders</span><strong id="totalOrders">0</strong></div></div>
+<div class="stat"><div class="ic">🕘</div><div><span class="muted">Today's Orders</span><strong id="todayOrders">0</strong></div></div>
+<div class="stat"><div class="ic">⏳</div><div><span class="muted">Pending Orders</span><strong id="pendingOrders">0</strong></div></div>
+<div class="stat"><div class="ic">✅</div><div><span class="muted">Completed Orders</span><strong id="completedOrders">0</strong></div></div>
+<div class="stat"><div class="ic">🔔</div><div><span class="muted">Unverified Payments</span><strong id="unverified">0</strong></div></div>
+<div class="stat"><div class="ic">💰</div><div><span class="muted">Verified Revenue</span><strong id="revenue">NPR 0</strong></div></div>
 </div>
-<div class="card" style="margin-top:16px"><h3>Recent Orders</h3><div id="recentOrders" class="table-wrap">Loading...</div></div>
+<div class="cols">
+<div class="card"><h3>Orders — last 14 days</h3><div id="homeTrend"></div></div>
+<div class="card"><h3>Order Status</h3><div id="homeDonut"></div></div>
+</div>
+<div class="card"><h3>Recent Orders</h3><div id="recentOrders">Loading...</div></div>
 <div class="card"><h3>Quick Actions</h3>
 <button class="secondary" data-act="tab" data-id="paymentPanel">Change QR</button>
 <button class="secondary" data-act="tab" data-id="packagesPanel">Edit Prices</button>
 <button class="secondary" data-act="tab" data-id="gamesPanel">Manage Games</button>
 <button class="secondary" data-act="tab" data-id="settingsPanel">Website Notice</button>
 </div>
+</section>
+
+<!-- REPORTS -->
+<section id="reportsPanel" class="panel hidden">
+<div class="card"><div class="grid2">
+<div><label style="margin-top:0">Period</label><select id="repRange"><option value="7">Last 7 days</option><option value="30" selected>Last 30 days</option><option value="90">Last 90 days</option><option value="0">All time</option></select></div>
+<div style="display:flex;align-items:flex-end"><button class="secondary" id="repExport" style="margin:0">⬇ Export Report CSV</button></div>
+</div></div>
+<div class="grid" id="repStats"></div>
+<div class="cols eq"><div class="card"><h3>Orders per day</h3><div id="repOrders"></div></div><div class="card"><h3>Verified revenue per day (NPR)</h3><div id="repRevenue"></div></div></div>
+<div class="cols eq"><div class="card"><h3>Order Status</h3><div id="repStatus"></div></div><div class="card"><h3>Payment Status</h3><div id="repPay"></div></div></div>
+<div class="cols eq"><div class="card"><h3>Top Games</h3><div id="repGames"></div></div><div class="card"><h3>Top Packages</h3><div id="repPkgs"></div></div></div>
 </section>
 
 <!-- ORDERS -->
@@ -229,7 +254,7 @@ await checkAdmin(data.user);
 $("logoutBtn").addEventListener("click",async()=>{await supabase.auth.signOut();allOrders=[];showLogin("You have logged out.")});
 
 /* NAVIGATION (left sidebar) */
-const titles={homePanel:"Dashboard",ordersPanel:"Orders",paymentPanel:"Payment & QR",gamesPanel:"Games",packagesPanel:"Packages & Prices",settingsPanel:"Website Settings"};
+const titles={homePanel:"Dashboard",ordersPanel:"Orders",reportsPanel:"Reports",paymentPanel:"Payment & QR",gamesPanel:"Games",packagesPanel:"Packages & Prices",settingsPanel:"Website Settings"};
 function go(tab){
 document.querySelectorAll(".panel").forEach(x=>x.classList.add("hidden"));
 $(tab).classList.remove("hidden");
@@ -249,7 +274,7 @@ async function loadOrders(){
 message("ordersMessage","Loading orders...");
 const {data,error}=await supabase.from("orders").select("*").order("created_at",{ascending:false});
 if(error){message("ordersMessage","Could not load orders: "+error.message);$("recentOrders").textContent="Could not load orders.";return}
-allOrders=data||[];updateStats();renderOrders();renderRecent();
+allOrders=data||[];updateStats();renderOrders();renderRecent();renderHome();renderReports();
 message("ordersMessage",allOrders.length+" orders loaded.");
 }
 function updateStats(){
@@ -264,18 +289,20 @@ $("pendBadge").textContent=pend;$("pendBadge").classList.toggle("hidden",!pend);
 }
 function waLink(n){n=String(n||"").replace(/\D/g,"");if(n.length===10)n="977"+n;return "https://wa.me/"+n}
 function table(rows){
-return `<table><thead><tr><th>Order Details</th><th>Player</th><th>Payment</th><th>Status</th><th>Actions</th></tr></thead><tbody>
-${rows.map(o=>`<tr>
-<td><b>${esc(o.game)}</b><br>${esc(o.package_name)}<br><b>${money(o.amount)}</b><br><span class="muted">${new Date(o.created_at).toLocaleString()}</span><br><span class="muted">ID: ${esc(o.id)}</span></td>
-<td>UID: ${esc(o.player_id)}<br>Name: ${esc(o.player_name)}<br>WhatsApp: ${esc(o.whatsapp)}</td>
-<td>${esc(o.payment_method)}<br>Ref: <b>${esc(o.payment_reference)}</b><br><span class="pill ${esc(o.payment_status)}">${esc(o.payment_status)}</span></td>
-<td><select data-status="${esc(o.id)}" class="statusSelect">${["Pending","Processing","Completed"].map(s=>`<option ${o.status===s?"selected":""}>${s}</option>`).join("")}</select></td>
-<td><div class="actions">
+return `<div class="orders">${rows.map(o=>`<div class="order">
+<div class="o-head"><b>${esc(o.game)} · ${esc(o.package_name)}</b><b class="o-amt">${money(o.amount)}</b></div>
+<div class="o-sub">${new Date(o.created_at).toLocaleString()} · ID ${esc(String(o.id).slice(0,8))}</div>
+<div class="o-row"><span>Player</span>${esc(o.player_name)} (UID ${esc(o.player_id)})</div>
+<div class="o-row"><span>WhatsApp</span>${esc(o.whatsapp)}</div>
+<div class="o-row"><span>Payment</span>${esc(o.payment_method)} · Ref <b>${esc(o.payment_reference)}</b></div>
+<div class="o-foot"><span class="pill ${esc(o.payment_status)}">${esc(o.payment_status)}</span>
+<select data-status="${esc(o.id)}" class="statusSelect">${["Pending","Processing","Completed"].map(s=>`<option ${o.status===s?"selected":""}>${s}</option>`).join("")}</select></div>
+<div class="actions">
 <button class="success" data-act="pay" data-v="Verified" data-id="${esc(o.id)}">Verify</button>
 <button class="warning" data-act="pay" data-v="Rejected" data-id="${esc(o.id)}">Reject</button>
 <a href="${waLink(o.whatsapp)}" target="_blank" rel="noopener noreferrer"><button class="secondary" type="button">WhatsApp</button></a>
 <button class="danger" data-act="delOrder" data-id="${esc(o.id)}">Delete</button>
-</div></td></tr>`).join("")}</tbody></table>`;
+</div></div>`).join("")}</div>`;
 }
 function renderRecent(){$("recentOrders").innerHTML=allOrders.length?table(allOrders.slice(0,5)):'<p class="muted">No orders yet.</p>'}
 function filtered(){
@@ -304,6 +331,64 @@ const cols=["created_at","game","package_name","amount","player_id","player_name
 const q=v=>'"'+String(v??"").replace(/"/g,'""')+'"';
 const csv=[cols.join(",")].concat(filtered().map(o=>cols.map(c=>q(o[c])).join(","))).join("\n");
 const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));a.download="lootbaba-orders.csv";a.click();
+});
+
+
+/* REPORTS & CHARTS (no external libraries) */
+const COL=["#2b8cff","#22c3ff","#1fb67a","#f5a524","#ef4444","#8b5cf6"];
+const SC={Pending:"#f5a524",Processing:"#2b8cff",Completed:"#1fb67a"},PC={Unverified:"#f5a524",Verified:"#1fb67a",Rejected:"#ef4444"};
+const dkey=d=>new Date(d).toDateString();
+const lastDays=n=>{const a=[];for(let i=n-1;i>=0;i--){const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-i);a.push(d)}return a};
+const group=(arr,fn,val=()=>1)=>{const m={};arr.forEach(o=>{const k=fn(o);m[k]=(m[k]||0)+val(o)});return Object.entries(m).sort((a,b)=>b[1]-a[1])};
+const statusParts=l=>["Pending","Processing","Completed"].map(x=>[x,l.filter(o=>o.status===x).length,SC[x]]);
+const payParts=l=>["Unverified","Verified","Rejected"].map(x=>[x,l.filter(o=>o.payment_status===x).length,PC[x]]);
+const tickEvery=n=>Math.ceil(n/7);
+function barChart(vals,labels,color){
+const W=Math.max(vals.length*22,300),H=160,m=Math.max(...vals,1),bw=W/vals.length;
+return `<svg viewBox="-6 -12 ${W+12} ${H+36}" width="100%">${vals.map((v,i)=>`<rect x="${i*bw+bw*.18}" y="${H-v/m*H}" width="${bw*.64}" height="${Math.max(v/m*H,v?3:0)}" rx="3" fill="${color}"><title>${labels[i]}: ${v}</title></rect>`).join("")}<line x1="0" x2="${W}" y1="${H}" y2="${H}" stroke="#e3e9f5"/>${labels.map((l,i)=>i%tickEvery(vals.length)===0?`<text x="${i*bw+bw/2}" y="${H+16}" font-size="11" text-anchor="middle" fill="#6b7a99">${l}</text>`:"").join("")}<text x="0" y="-2" font-size="11" fill="#6b7a99">max ${m}</text></svg>`;
+}
+function areaChart(vals,labels,color){
+const W=600,H=160,m=Math.max(...vals,1),st=W/Math.max(vals.length-1,1),pts=vals.map((v,i)=>[i*st,H-v/m*H]),line=pts.map(p=>p.join(",")).join(" ");
+return `<svg viewBox="-16 -12 ${W+32} ${H+36}" width="100%"><polygon points="0,${H} ${line} ${W},${H}" fill="${color}" opacity=".15"/><polyline points="${line}" fill="none" stroke="${color}" stroke-width="3" stroke-linejoin="round"/>${pts.map((p,i)=>`<circle cx="${p[0]}" cy="${p[1]}" r="3.5" fill="${color}"><title>${labels[i]}: ${vals[i]}</title></circle>`).join("")}${labels.map((l,i)=>i%tickEvery(vals.length)===0?`<text x="${i*st}" y="${H+16}" font-size="11" text-anchor="middle" fill="#6b7a99">${l}</text>`:"").join("")}<text x="0" y="-2" font-size="11" fill="#6b7a99">max ${m.toLocaleString("en-IN")}</text></svg>`;
+}
+function donut(parts){
+const t=parts.reduce((s,p)=>s+p[1],0);if(!t)return '<p class="muted">No data yet.</p>';
+let off=0;const R=52,C=2*Math.PI*R;
+const arcs=parts.filter(p=>p[1]).map(p=>{const len=p[1]/t*C,a=`<circle r="${R}" cx="70" cy="70" fill="none" stroke="${p[2]}" stroke-width="20" stroke-dasharray="${len} ${C-len}" stroke-dashoffset="${-off}" transform="rotate(-90 70 70)"/>`;off+=len;return a}).join("");
+return `<div class="donut"><svg viewBox="0 0 140 140" width="140" height="140">${arcs}<text x="70" y="76" text-anchor="middle" font-size="22" font-weight="700" fill="#14213d">${t}</text></svg><div>${parts.map(p=>`<div class="lg"><i style="background:${p[2]}"></i>${esc(p[0])} <b>${p[1]}</b></div>`).join("")}</div></div>`;
+}
+function hbars(list,fmt){
+const m=Math.max(...list.map(x=>x[1]),1);
+return list.length?list.map((x,i)=>`<div class="hb"><div class="hl"><span>${esc(x[0])}</span><b>${fmt?fmt(x[1]):x[1]}</b></div><div class="ht"><div style="width:${x[1]/m*100}%;background:${COL[i%6]}"></div></div></div>`).join(""):'<p class="muted">No data yet.</p>';
+}
+function renderHome(){
+const ds=lastDays(14),c={};allOrders.forEach(o=>{const k=dkey(o.created_at);c[k]=(c[k]||0)+1});
+$("homeTrend").innerHTML=barChart(ds.map(d=>c[dkey(d)]||0),ds.map(d=>d.getDate()),"#2b8cff");
+$("homeDonut").innerHTML=donut(statusParts(allOrders));
+}
+function reportList(){
+const n=Number($("repRange").value),since=n?new Date(Date.now()-n*864e5):null;
+return allOrders.filter(o=>!since||new Date(o.created_at)>=since);
+}
+function renderReports(){
+const n=Number($("repRange").value),L=reportList(),ver=L.filter(o=>o.payment_status==="Verified"),rev=ver.reduce((s,o)=>s+Number(o.amount||0),0),done=L.filter(o=>o.status==="Completed").length;
+$("repStats").innerHTML=[["Orders",L.length],["Verified Revenue",money(rev)],["Avg. Order",money(ver.length?rev/ver.length:0)],["Pending",L.filter(o=>o.status==="Pending").length],["Completion Rate",(L.length?Math.round(done/L.length*100):0)+"%"],["Unverified Payments",L.filter(o=>o.payment_status==="Unverified").length]]
+.map(x=>`<div class="stat"><div><span class="muted">${x[0]}</span><strong>${x[1]}</strong></div></div>`).join("");
+const ds=lastDays(n&&n<=30?n:30),cnt={},amt={};
+L.forEach(o=>{const k=dkey(o.created_at);cnt[k]=(cnt[k]||0)+1;if(o.payment_status==="Verified")amt[k]=(amt[k]||0)+Number(o.amount||0)});
+const lb=ds.map(d=>d.getDate());
+$("repOrders").innerHTML=barChart(ds.map(d=>cnt[dkey(d)]||0),lb,"#2b8cff");
+$("repRevenue").innerHTML=areaChart(ds.map(d=>amt[dkey(d)]||0),lb,"#1fb67a");
+$("repStatus").innerHTML=donut(statusParts(L));
+$("repPay").innerHTML=donut(payParts(L));
+$("repGames").innerHTML=hbars(group(L,o=>o.game).slice(0,8));
+$("repPkgs").innerHTML=hbars(group(L,o=>o.game+" · "+o.package_name).slice(0,8));
+}
+$("repRange").addEventListener("change",renderReports);
+$("repExport").addEventListener("click",()=>{
+const cols=["created_at","game","package_name","amount","player_id","player_name","whatsapp","payment_method","payment_reference","status","payment_status","id"],q=v=>'"'+String(v??"").replace(/"/g,'""')+'"';
+const csv=[cols.join(",")].concat(reportList().map(o=>cols.map(c=>q(o[c])).join(","))).join("\n");
+const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));a.download="lootbaba-report.csv";a.click();
 });
 
 /* STORAGE UPLOAD */
