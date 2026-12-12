@@ -61,6 +61,19 @@ button:active{opacity:.8}
 .donut{display:flex;align-items:center;gap:18px;flex-wrap:wrap;justify-content:center}.lg{font-size:13px;margin:6px 0;display:flex;align-items:center;gap:8px}.lg i{width:11px;height:11px;border-radius:50%;display:inline-block}.lg b{margin-left:4px}
 .hb{margin:12px 0}.hl{display:flex;justify-content:space-between;font-size:13px;margin-bottom:5px;gap:10px}.ht{height:8px;background:var(--soft);border-radius:8px;overflow:hidden}.ht div{height:100%;border-radius:8px}
 .login{max-width:420px;margin:70px auto}.login .brand span{color:var(--text)}
+.olist{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
+.ohead,.orow{display:grid;grid-template-columns:1.3fr .8fr 1.1fr 1.2fr 1.4fr auto;gap:10px;align-items:center;padding:9px 12px}
+.ohead{background:var(--soft);font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase}
+.orow{border-top:1px solid var(--line);font-size:12.5px}.orow:hover{background:#f8fbff}
+.orow>div{min-width:0}.orow b{display:block;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.orow .s{display:block;color:var(--muted);font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.oc5{display:flex;align-items:center;gap:6px}.oc5 select{margin:0;padding:5px 6px;font-size:12px;border-radius:8px;width:auto}
+.oc6{display:flex;gap:4px}
+.ib{width:32px;height:32px;padding:0;margin:0;border-radius:8px;font-size:14px;display:grid;place-items:center;text-decoration:none;border:0;cursor:pointer}
+.ib.wa{background:#e3f8ef;color:#12875c}
+@media(max-width:800px){.ohead{display:none}.orow{grid-template-columns:1fr 1fr;gap:6px 10px;padding:10px}.oc5,.oc6{grid-column:1/-1}.ib{width:38px;height:38px}}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}.chip{background:var(--soft);border:1px solid var(--line);color:#2a3d63;padding:7px 12px;border-radius:20px;font-size:12px;margin:0}
+.more{display:block;width:100%;margin:12px 0 0;text-align:center}
 </style>
 </head>
 <body>
@@ -143,6 +156,7 @@ button:active{opacity:.8}
 <option value="All">All Orders</option><option value="Pending">Pending</option><option value="Processing">Processing</option><option value="Completed">Completed</option><option value="Verified">Payment Verified</option><option value="Unverified">Payment Unverified</option><option value="Rejected">Payment Rejected</option></select></div>
 </div>
 <button class="secondary" id="exportBtn" style="margin-top:12px">⬇ Export CSV</button>
+<div class="chips"><button class="chip" data-act="chip" data-v="All">All</button><button class="chip" data-act="chip" data-v="Unverified">Unverified</button><button class="chip" data-act="chip" data-v="Pending">Pending</button><button class="chip" data-act="chip" data-v="Processing">Processing</button><button class="chip" data-act="chip" data-v="Completed">Completed</button><button class="chip" data-act="chip" data-v="Verified">Verified</button><button class="chip" data-act="chip" data-v="Rejected">Rejected</button></div>
 <div id="ordersMessage" class="message"></div>
 <div id="ordersContainer" class="table-wrap">Loading orders...</div>
 </section>
@@ -230,7 +244,7 @@ button:active{opacity:.8}
 import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
 const supabase=createClient("https://kxblpdzyunuzvqzleocb.supabase.co","sb_publishable_B7scxO-tGqC7asmYZLg98g_QqqiayfP");
 const $=id=>document.getElementById(id);
-let allOrders=[],allGames=[],allPackages=[],settings=null;
+let ordersShown=20,allOrders=[],allGames=[],allPackages=[],settings=null;
 
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
 const money=v=>"NPR "+Number(v||0).toLocaleString("en-IN");
@@ -289,27 +303,26 @@ $("pendBadge").textContent=pend;$("pendBadge").classList.toggle("hidden",!pend);
 }
 function waLink(n){n=String(n||"").replace(/\D/g,"");if(n.length===10)n="977"+n;return "https://wa.me/"+n}
 function table(rows){
-return `<div class="orders">${rows.map(o=>`<div class="order">
-<div class="o-head"><b>${esc(o.game)} · ${esc(o.package_name)}</b><b class="o-amt">${money(o.amount)}</b></div>
-<div class="o-sub">${new Date(o.created_at).toLocaleString()} · ID ${esc(String(o.id).slice(0,8))}</div>
-<div class="o-row"><span>Player</span>${esc(o.player_name)} (UID ${esc(o.player_id)})</div>
-<div class="o-row"><span>WhatsApp</span>${esc(o.whatsapp)}</div>
-<div class="o-row"><span>Payment</span>${esc(o.payment_method)} · Ref <b>${esc(o.payment_reference)}</b></div>
-<div class="o-foot"><span class="pill ${esc(o.payment_status)}">${esc(o.payment_status)}</span>
-<select data-status="${esc(o.id)}" class="statusSelect">${["Pending","Processing","Completed"].map(s=>`<option ${o.status===s?"selected":""}>${s}</option>`).join("")}</select></div>
-<div class="actions">
-<button class="success" data-act="pay" data-v="Verified" data-id="${esc(o.id)}">Verify</button>
-<button class="warning" data-act="pay" data-v="Rejected" data-id="${esc(o.id)}">Reject</button>
-<a href="${waLink(o.whatsapp)}" target="_blank" rel="noopener noreferrer"><button class="secondary" type="button">WhatsApp</button></a>
-<button class="danger" data-act="delOrder" data-id="${esc(o.id)}">Delete</button>
-</div></div>`).join("")}</div>`;
+const dt=d=>new Date(d).toLocaleString("en-GB",{day:"2-digit",month:"short",hour:"2-digit",minute:"2-digit"});
+return `<div class="olist"><div class="ohead"><div>Game / Package</div><div>Amount</div><div>Player</div><div>Ref / WhatsApp</div><div>Payment / Status</div><div>Actions</div></div>${rows.map(o=>`<div class="orow">
+<div class="oc1"><b>${esc(o.game)}</b><span class="s">${esc(o.package_name)}</span></div>
+<div class="oc2"><b>${money(o.amount)}</b><span class="s">${dt(o.created_at)}</span></div>
+<div class="oc3"><b>${esc(o.player_name)}</b><span class="s">UID ${esc(o.player_id)}</span></div>
+<div class="oc4"><b title="${esc(o.payment_reference)}">${esc(o.payment_reference)}</b><span class="s">${esc(o.whatsapp)}</span></div>
+<div class="oc5"><span class="pill ${esc(o.payment_status)}">${esc(o.payment_status)}</span><select data-status="${esc(o.id)}" class="statusSelect">${["Pending","Processing","Completed"].map(x=>`<option ${o.status===x?"selected":""}>${x}</option>`).join("")}</select></div>
+<div class="oc6"><button class="ib success" title="Verify payment" data-act="pay" data-v="Verified" data-id="${esc(o.id)}">✓</button><button class="ib warning" title="Reject payment" data-act="pay" data-v="Rejected" data-id="${esc(o.id)}">✕</button><a class="ib wa" title="WhatsApp" href="${waLink(o.whatsapp)}" target="_blank" rel="noopener noreferrer">💬</a><button class="ib danger" title="Delete order" data-act="delOrder" data-id="${esc(o.id)}">🗑</button></div>
+</div>`).join("")}</div>`;
 }
 function renderRecent(){$("recentOrders").innerHTML=allOrders.length?table(allOrders.slice(0,5)):'<p class="muted">No orders yet.</p>'}
 function filtered(){
 const s=$("searchInput").value.toLowerCase().trim(),f=$("filterSelect").value;
 return allOrders.filter(o=>[o.game,o.package_name,o.player_id,o.player_name,o.whatsapp,o.payment_reference].some(v=>String(v||"").toLowerCase().includes(s))&&(f==="All"||o.status===f||o.payment_status===f));
 }
-function renderOrders(){const r=filtered();$("ordersContainer").innerHTML=r.length?table(r):'<p class="muted">No matching orders.</p>'}
+function renderOrders(){
+const r=filtered();
+$("ordersContainer").innerHTML=r.length?table(r.slice(0,ordersShown))+(r.length>ordersShown?`<button class="secondary more" data-act="more">Show more (${r.length-ordersShown} left)</button>`:""):'<p class="muted">No matching orders.</p>';
+message("ordersMessage","Showing "+Math.min(ordersShown,r.length)+" of "+r.length+" orders");
+}
 async function updatePayment(id,v){
 if(!confirm("Set payment status to "+v+"?"))return;
 const {error}=await supabase.from("orders").update({payment_status:v}).eq("id",id);
@@ -324,8 +337,8 @@ if(!confirm("Permanently delete this order?"))return;
 const {error}=await supabase.from("orders").delete().eq("id",id);
 if(error){alert(error.message);return}await loadOrders();
 }
-$("searchInput").addEventListener("input",renderOrders);
-$("filterSelect").addEventListener("change",renderOrders);
+$("searchInput").addEventListener("input",()=>{ordersShown=20;renderOrders()});
+$("filterSelect").addEventListener("change",()=>{ordersShown=20;renderOrders()});
 $("exportBtn").addEventListener("click",()=>{
 const cols=["created_at","game","package_name","amount","player_id","player_name","whatsapp","payment_method","payment_reference","status","payment_status","id"];
 const q=v=>'"'+String(v??"").replace(/"/g,'""')+'"';
@@ -529,7 +542,7 @@ if(error){alert(error.message);return}await loadPackages();
 }
 
 /* CLICK / CHANGE ROUTER */
-const A={tab:go,pay:updatePayment,delOrder:deleteOrder,editGame,togGame:toggleGame,delGame:deleteGame,editPkg:editPackage,togPkg:togglePackage,delPkg:deletePackage};
+const A={more:()=>{ordersShown+=20;renderOrders()},chip:(i,v)=>{$("filterSelect").value=v;ordersShown=20;renderOrders()},tab:go,pay:updatePayment,delOrder:deleteOrder,editGame,togGame:toggleGame,delGame:deleteGame,editPkg:editPackage,togPkg:togglePackage,delPkg:deletePackage};
 document.addEventListener("click",e=>{const b=e.target.closest("[data-act]");if(b)A[b.dataset.act]?.(b.dataset.id,b.dataset.v)});
 document.addEventListener("change",e=>{if(e.target.classList.contains("statusSelect"))updateStatus(e.target.dataset.status,e.target.value)});
 
