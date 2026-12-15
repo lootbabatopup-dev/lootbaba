@@ -74,6 +74,62 @@ button:active{opacity:.8}
 @media(max-width:800px){.ohead{display:none}.orow{grid-template-columns:1fr 1fr;gap:6px 10px;padding:10px}.oc5,.oc6{grid-column:1/-1}.ib{width:38px;height:38px}}
 .chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}.chip{background:var(--soft);border:1px solid var(--line);color:#2a3d63;padding:7px 12px;border-radius:20px;font-size:12px;margin:0}
 .more{display:block;width:100%;margin:12px 0 0;text-align:center}
+.orow b,.orow .s{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere}
+.orow .k{display:block;font-size:10.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.3px}
+.orow .v{display:block;font-weight:700;overflow-wrap:anywhere}
+.orow .v2{display:block;color:#42557a;font-size:12px;overflow-wrap:anywhere}
+.omodal{position:fixed;inset:0;background:#0b1a40b3;z-index:50;overflow:auto;padding:14px}
+.obox{max-width:520px;margin:18px auto;background:#fff;border-radius:16px;padding:18px}
+.ohd{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}.ohd h3{margin:0}
+.drow{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:13px}
+.drow span{color:var(--muted);min-width:112px}.drow b{flex:1;text-align:right;overflow-wrap:anywhere}
+.ocs{display:grid;grid-template-columns:1fr;gap:12px}
+@media(min-width:1000px){.ocs{grid-template-columns:1fr 1fr}}
+.oc{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;box-shadow:0 2px 8px #1a2f6610}
+.oc-top{display:flex;justify-content:space-between;gap:10px;font-size:15px}.oc-top .amt{color:var(--blue);white-space:nowrap}
+.oc-time{font-size:11.5px;color:var(--muted);margin:2px 0 10px;overflow-wrap:anywhere}
+.oc-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px}
+.oc-grid>div{background:var(--soft);border-radius:10px;padding:8px 10px;min-width:0}
+.oc-grid i{display:block;font-style:normal;font-size:10.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.3px}
+.oc-grid b{display:flex;align-items:center;gap:6px;font-size:13.5px;font-weight:700;overflow-wrap:anywhere;word-break:break-word}
+.oc-grid .cp{width:26px;height:26px;font-size:12px;border-radius:7px;flex:none}
+.oc-grid .full{grid-column:1/-1}
+.oc-foot{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:12px}.oc-foot select{margin:0;width:auto;padding:9px 10px}
+.oc-foot .ib{width:38px;height:38px}
+.oc-grid i{font-size:11.5px;font-weight:800;color:var(--blue);letter-spacing:.4px}
+.oc-grid b{font-size:15px}
+.oc-grid .amtv{color:#12875c}
+.oc-grid>div{border:1px solid var(--line);background:#f7faff}
+.side{background:#0a45ff;padding:22px 0 18px 14px;border-radius:0 28px 28px 0}
+.side .brand{color:#fff;font-size:24px;padding:4px 14px 2px}.side .brand span{color:#bcd3ff}
+.side small{color:#bcd3ff}.side .muted{color:#d6e4ff}
+.nav button{color:#fff;border-left:0;border-radius:30px 0 0 30px;padding:14px 16px;font-size:15px}
+.nav button:hover{background:#ffffff22}.nav button.active{background:#eef2fb;color:#0a45ff;box-shadow:none}
+#logoutBtn{margin:6px 14px 0 0;background:#ffffff26;color:#fff}
+.otitle{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}.otitle h3{margin:0;font-size:24px}
+.tabsx{display:flex;gap:22px;flex-wrap:wrap;margin:14px 0 4px;border-bottom:1px solid var(--line)}
+.tabx{background:none;border:0;border-bottom:3px solid transparent;border-radius:0;padding:8px 2px;color:#8a97b5;font-weight:700;margin:0 0 -1px}
+.tabx.active{color:#14213d;border-bottom-color:#0a45ff}
+.filters{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end;margin:12px 0}
+.filters>div{flex:1;min-width:140px}.filters label{margin-top:0}
+.tw{overflow-x:auto;padding-bottom:6px}
+.thead,.trow{display:grid;grid-template-columns:40px 96px 1.1fr .9fr .9fr 1.2fr 84px 108px 108px 112px 150px;gap:8px;align-items:center;min-width:1240px;padding:11px 14px}
+.thead{background:#eef2fb;border-radius:12px;font-size:11px;font-weight:800;color:#42557a;letter-spacing:.4px}
+.trow{background:#fff;border:1px solid var(--line);border-radius:14px;margin-top:9px;font-size:12.5px}
+.trow:hover{box-shadow:0 6px 18px #0a45ff18;border-color:#b7caff}
+.trow>div{min-width:0;overflow-wrap:anywhere}.trow b{font-weight:700}
+.trow .no{font-weight:800;color:#0a45ff}.trow .m{display:block;color:var(--muted);font-size:11px}
+.trow .amt{color:#12875c}
+.trow select{margin:0;padding:6px 8px;font-size:12.5px;border-radius:9px}
+.trow .cp{width:22px;height:22px;font-size:11px;margin-left:5px;vertical-align:middle;display:inline-grid}
+.acts{display:flex;gap:4px}.acts .ib{width:28px;height:28px;font-size:12px}
+.st{display:inline-flex;align-items:center;gap:6px;font-weight:700}.st i{width:9px;height:9px;border-radius:50%;background:#9aa6c0}
+.st.Unverified,.st.Pending{color:#d33a3a}.st.Unverified i,.st.Pending i{background:#e5484d}
+.st.Verified,.st.Completed{color:#12875c}.st.Verified i,.st.Completed i{background:#1fb67a}
+.st.Processing{color:#0a45ff}.st.Processing i{background:#0a45ff}.st.Rejected{color:#7a869f}
+.pager{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-top:14px;font-size:13px;color:var(--muted)}
+.pg{display:flex;gap:4px;align-items:center}.pg button{margin:0;min-width:34px;padding:7px 10px;background:none;color:#8a97b5;border-radius:8px}.pg button.on{color:#0a45ff;background:#e6edff}
+#ordersPanel{margin:22px 14px}
 </style>
 </head>
 <body>
@@ -149,16 +205,26 @@ button:active{opacity:.8}
 
 <!-- ORDERS -->
 <section id="ordersPanel" class="panel card hidden">
-<h3>Orders Management</h3>
-<div class="grid2">
-<div><label>Search Orders</label><input id="searchInput" placeholder="UID, name, WhatsApp, transaction code..."></div>
-<div><label>Filter Orders</label><select id="filterSelect">
-<option value="All">All Orders</option><option value="Pending">Pending</option><option value="Processing">Processing</option><option value="Completed">Completed</option><option value="Verified">Payment Verified</option><option value="Unverified">Payment Unverified</option><option value="Rejected">Payment Rejected</option></select></div>
+<div class="otitle"><h3>Orders</h3><span class="muted" id="orderCount">0 orders found</span></div>
+<div class="tabsx">
+<button class="tabx active" data-act="chip" data-v="All">All orders</button>
+<button class="tabx" data-act="chip" data-v="Unverified">Unverified</button>
+<button class="tabx" data-act="chip" data-v="Pending">Pending</button>
+<button class="tabx" data-act="chip" data-v="Processing">Processing</button>
+<button class="tabx" data-act="chip" data-v="Completed">Completed</button>
+<button class="tabx" data-act="chip" data-v="Verified">Verified</button>
+<button class="tabx" data-act="chip" data-v="Rejected">Rejected</button>
 </div>
-<button class="secondary" id="exportBtn" style="margin-top:12px">⬇ Export CSV</button>
-<div class="chips"><button class="chip" data-act="chip" data-v="All">All</button><button class="chip" data-act="chip" data-v="Unverified">Unverified</button><button class="chip" data-act="chip" data-v="Pending">Pending</button><button class="chip" data-act="chip" data-v="Processing">Processing</button><button class="chip" data-act="chip" data-v="Completed">Completed</button><button class="chip" data-act="chip" data-v="Verified">Verified</button><button class="chip" data-act="chip" data-v="Rejected">Rejected</button></div>
+<select id="filterSelect" class="hidden"><option value="All">All</option><option value="Pending">Pending</option><option value="Processing">Processing</option><option value="Completed">Completed</option><option value="Verified">Verified</option><option value="Unverified">Unverified</option><option value="Rejected">Rejected</option></select>
+<div class="filters">
+<div style="flex:2"><label>Search</label><input id="searchInput" placeholder="UID, name, WhatsApp, transaction code, order ID..."></div>
+<div><label>From date</label><input type="date" id="dateFrom"></div>
+<div><label>To date</label><input type="date" id="dateTo"></div>
+<div style="flex:.6"><label>Rows / page</label><select id="pageSize"><option>25</option><option selected>50</option><option>100</option><option>200</option></select></div>
+<div style="flex:0 0 auto"><button class="secondary" id="exportBtn" style="margin:0">⬇ CSV</button></div>
+</div>
 <div id="ordersMessage" class="message"></div>
-<div id="ordersContainer" class="table-wrap">Loading orders...</div>
+<div id="ordersContainer">Loading orders...</div>
 </section>
 
 <!-- PAYMENT -->
@@ -240,11 +306,16 @@ button:active{opacity:.8}
 </div>
 </div>
 
+<div id="orderModal" class="omodal hidden"><div class="obox">
+<div class="ohd"><h3>Order Details</h3><button class="ib secondary" data-act="closeModal">✕</button></div>
+<div id="orderDetail"></div><div class="actions" id="orderDetailActions"></div>
+</div></div>
+
 <script type="module">
 import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
 const supabase=createClient("https://kxblpdzyunuzvqzleocb.supabase.co","sb_publishable_B7scxO-tGqC7asmYZLg98g_QqqiayfP");
 const $=id=>document.getElementById(id);
-let ordersShown=20,allOrders=[],allGames=[],allPackages=[],settings=null;
+let ordersPage=1,ordersShown=20,allOrders=[],allGames=[],allPackages=[],settings=null;
 
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
 const money=v=>"NPR "+Number(v||0).toLocaleString("en-IN");
@@ -302,26 +373,43 @@ $("revenue").textContent=money(allOrders.filter(o=>o.payment_status==="Verified"
 $("pendBadge").textContent=pend;$("pendBadge").classList.toggle("hidden",!pend);
 }
 function waLink(n){n=String(n||"").replace(/\D/g,"");if(n.length===10)n="977"+n;return "https://wa.me/"+n}
-function table(rows){
-const dt=d=>new Date(d).toLocaleString("en-GB",{day:"2-digit",month:"short",hour:"2-digit",minute:"2-digit"});
-return `<div class="olist"><div class="ohead"><div>Game / Package</div><div>Amount</div><div>Player</div><div>Ref / WhatsApp</div><div>Payment / Status</div><div>Actions</div></div>${rows.map(o=>`<div class="orow">
-<div class="oc1"><b>${esc(o.game)}</b><span class="s">${esc(o.package_name)}</span></div>
-<div class="oc2"><b>${money(o.amount)}</b><span class="s">${dt(o.created_at)}</span></div>
-<div class="oc3"><b>${esc(o.player_name)}</b><span class="s">UID ${esc(o.player_id)}</span></div>
-<div class="oc4"><b title="${esc(o.payment_reference)}">${esc(o.payment_reference)}</b><span class="s">${esc(o.whatsapp)}</span></div>
-<div class="oc5"><span class="pill ${esc(o.payment_status)}">${esc(o.payment_status)}</span><select data-status="${esc(o.id)}" class="statusSelect">${["Pending","Processing","Completed"].map(x=>`<option ${o.status===x?"selected":""}>${x}</option>`).join("")}</select></div>
-<div class="oc6"><button class="ib success" title="Verify payment" data-act="pay" data-v="Verified" data-id="${esc(o.id)}">✓</button><button class="ib warning" title="Reject payment" data-act="pay" data-v="Rejected" data-id="${esc(o.id)}">✕</button><a class="ib wa" title="WhatsApp" href="${waLink(o.whatsapp)}" target="_blank" rel="noopener noreferrer">💬</a><button class="ib danger" title="Delete order" data-act="delOrder" data-id="${esc(o.id)}">🗑</button></div>
-</div>`).join("")}</div>`;
+function table(rows,st=0){
+const dt=d=>{const x=new Date(d);return [x.toLocaleDateString("en-GB",{day:"2-digit",month:"short",year:"numeric"}),x.toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit"})]};
+const pick=(o,...ks)=>{for(const k of ks){if(o[k]!==undefined&&o[k]!==null&&o[k]!=="")return o[k]}return ""};
+const cp=v=>v?`<button class="ib secondary cp" title="Copy" data-act="copy" data-v="${esc(v)}">⧉</button>`:"";
+return `<div class="thead"><div>#</div><div>DATE</div><div>GAME / PACKAGE</div><div>UID</div><div>NAME</div><div>TRANSACTION CODE</div><div>AMOUNT</div><div>WHATSAPP</div><div>PAYMENT</div><div>ORDER STATUS</div><div>ACTION</div></div>`+rows.map((o,i)=>{
+const [d,t]=dt(o.created_at),uid=pick(o,"player_id","uid","game_uid"),txn=pick(o,"payment_reference","transaction_code","transaction_id","txn_code","reference"),wa=pick(o,"whatsapp","phone","contact"),nm=pick(o,"player_name","in_game_name","name");
+return `<div class="trow"><div class="no">${st+i+1}</div>
+<div>${d}<span class="m">${t}</span></div>
+<div><b>${esc(o.game)}</b><span class="m">${esc(o.package_name)}</span></div>
+<div>${esc(uid)||"—"}${cp(uid)}</div>
+<div>${esc(nm)||"—"}</div>
+<div><b>${esc(txn)||"— not saved"}</b>${cp(txn)}</div>
+<div><b class="amt">${money(o.amount)}</b></div>
+<div>${esc(wa)||"—"}${cp(wa)}</div>
+<div><span class="st ${esc(o.payment_status)}"><i></i>${esc(o.payment_status)}</span><span class="m">${esc(o.payment_method)||""}</span></div>
+<div><select data-status="${esc(o.id)}" class="statusSelect">${["Pending","Processing","Completed"].map(x=>`<option ${o.status===x?"selected":""}>${x}</option>`).join("")}</select></div>
+<div class="acts"><button class="ib secondary" title="Full details" data-act="detail" data-id="${esc(o.id)}">ⓘ</button><button class="ib success" title="Verify payment" data-act="pay" data-v="Verified" data-id="${esc(o.id)}">✓</button><button class="ib warning" title="Reject payment" data-act="pay" data-v="Rejected" data-id="${esc(o.id)}">✕</button><a class="ib wa" title="WhatsApp" href="${waLink(wa)}" target="_blank" rel="noopener noreferrer">💬</a><button class="ib danger" title="Delete order" data-act="delOrder" data-id="${esc(o.id)}">🗑</button></div>
+</div>`}).join("");
 }
-function renderRecent(){$("recentOrders").innerHTML=allOrders.length?table(allOrders.slice(0,5)):'<p class="muted">No orders yet.</p>'}
+function renderRecent(){$("recentOrders").innerHTML=allOrders.length?'<div class="tw">'+table(allOrders.slice(0,5),0)+"</div>":'<p class="muted">No orders yet.</p>'}
 function filtered(){
-const s=$("searchInput").value.toLowerCase().trim(),f=$("filterSelect").value;
-return allOrders.filter(o=>[o.game,o.package_name,o.player_id,o.player_name,o.whatsapp,o.payment_reference].some(v=>String(v||"").toLowerCase().includes(s))&&(f==="All"||o.status===f||o.payment_status===f));
+const q=$("searchInput").value.toLowerCase().trim(),f=$("filterSelect").value,d1=$("dateFrom").value,d2=$("dateTo").value;
+const t1=d1?new Date(d1+"T00:00:00").getTime():0,t2=d2?new Date(d2+"T23:59:59").getTime():Infinity;
+return allOrders.filter(o=>{const t=new Date(o.created_at).getTime();return t>=t1&&t<=t2&&[o.game,o.package_name,o.player_id,o.player_name,o.whatsapp,o.payment_reference,o.id].some(v=>String(v||"").toLowerCase().includes(q))&&(f==="All"||o.status===f||o.payment_status===f)});
+}
+function pager(total,st,len,pages){
+const nums=[];for(let i=1;i<=pages;i++){if(i===1||i===pages||Math.abs(i-ordersPage)<=2)nums.push(i)}
+let h="",last=0;nums.forEach(i=>{if(i-last>1)h+="<span>…</span>";h+=`<button class="${i===ordersPage?"on":""}" data-act="page" data-id="${i}">${i}</button>`;last=i});
+return `<div class="pager"><span>Showing ${st+1}–${st+len} of ${total}</span><div class="pg"><button data-act="page" data-id="${Math.max(1,ordersPage-1)}">‹</button>${h}<button data-act="page" data-id="${Math.min(pages,ordersPage+1)}">›</button></div></div>`;
 }
 function renderOrders(){
-const r=filtered();
-$("ordersContainer").innerHTML=r.length?table(r.slice(0,ordersShown))+(r.length>ordersShown?`<button class="secondary more" data-act="more">Show more (${r.length-ordersShown} left)</button>`:""):'<p class="muted">No matching orders.</p>';
-message("ordersMessage","Showing "+Math.min(ordersShown,r.length)+" of "+r.length+" orders");
+const r=filtered(),size=Number($("pageSize").value)||50,pages=Math.max(1,Math.ceil(r.length/size));
+if(ordersPage>pages)ordersPage=pages;
+const st=(ordersPage-1)*size,list=r.slice(st,st+size);
+$("ordersContainer").innerHTML=r.length?`<div class="tw">${table(list,st)}</div>`+pager(r.length,st,list.length,pages):'<p class="muted">No matching orders.</p>';
+$("orderCount").textContent=r.length+" orders found";
+document.querySelectorAll(".tabx").forEach(b=>b.classList.toggle("active",b.dataset.v===$("filterSelect").value));
 }
 async function updatePayment(id,v){
 if(!confirm("Set payment status to "+v+"?"))return;
@@ -337,8 +425,8 @@ if(!confirm("Permanently delete this order?"))return;
 const {error}=await supabase.from("orders").delete().eq("id",id);
 if(error){alert(error.message);return}await loadOrders();
 }
-$("searchInput").addEventListener("input",()=>{ordersShown=20;renderOrders()});
-$("filterSelect").addEventListener("change",()=>{ordersShown=20;renderOrders()});
+["searchInput","dateFrom","dateTo","pageSize","filterSelect"].forEach(id=>$(id).addEventListener(id==="searchInput"?"input":"change",()=>{ordersPage=1;renderOrders()}));
+
 $("exportBtn").addEventListener("click",()=>{
 const cols=["created_at","game","package_name","amount","player_id","player_name","whatsapp","payment_method","payment_reference","status","payment_status","id"];
 const q=v=>'"'+String(v??"").replace(/"/g,'""')+'"';
@@ -541,9 +629,25 @@ const {error}=await supabase.from("packages").delete().eq("id",id);
 if(error){alert(error.message);return}await loadPackages();
 }
 
+
+/* FULL ORDER DETAILS (every field of the order) */
+const LBL={id:"Order ID",created_at:"Date & Time",game:"Game",package_name:"Package",amount:"Amount Paid",player_id:"Player UID",player_name:"In-Game Name",whatsapp:"WhatsApp",payment_method:"Payment Method",payment_reference:"Transaction Code",payment_status:"Payment Status",status:"Order Status"};
+const ORDER_KEYS=["id","created_at","game","package_name","amount","player_id","player_name","whatsapp","payment_method","payment_reference","payment_status","status"],CPY=["id","player_id","whatsapp","payment_reference"];
+function showOrder(id){
+const o=allOrders.find(x=>String(x.id)===String(id));if(!o)return;
+const keys=ORDER_KEYS.filter(k=>k in o).concat(Object.keys(o).filter(k=>!ORDER_KEYS.includes(k)));
+$("orderDetail").innerHTML=keys.map(k=>{let v=o[k];if(k==="created_at")v=new Date(v).toLocaleString();else if(k==="amount")v=money(v);if(v===null||v==="")v="—";
+return `<div class="drow"><span>${esc(LBL[k]||k)}</span><b>${esc(v)}</b>${CPY.includes(k)?`<button class="ib secondary" title="Copy" data-act="copy" data-v="${esc(o[k])}">⧉</button>`:""}</div>`}).join("");
+$("orderDetailActions").innerHTML=`<button class="success" data-act="pay" data-v="Verified" data-id="${esc(o.id)}">✓ Verify</button><button class="warning" data-act="pay" data-v="Rejected" data-id="${esc(o.id)}">✕ Reject</button><a href="${waLink(o.whatsapp)}" target="_blank" rel="noopener noreferrer"><button class="secondary" type="button">💬 WhatsApp</button></a><button class="secondary" data-act="closeModal">Close</button>`;
+$("orderModal").classList.remove("hidden");
+}
+const closeModal=()=>$("orderModal").classList.add("hidden");
+$("orderModal").addEventListener("click",e=>{if(e.target.id==="orderModal")closeModal()});
+function copyText(i,v,b){try{navigator.clipboard.writeText(v);if(b){const t=b.textContent;b.textContent="✓";setTimeout(()=>b.textContent=t,900)}}catch(e){prompt("Copy:",v)}}
+
 /* CLICK / CHANGE ROUTER */
-const A={more:()=>{ordersShown+=20;renderOrders()},chip:(i,v)=>{$("filterSelect").value=v;ordersShown=20;renderOrders()},tab:go,pay:updatePayment,delOrder:deleteOrder,editGame,togGame:toggleGame,delGame:deleteGame,editPkg:editPackage,togPkg:togglePackage,delPkg:deletePackage};
-document.addEventListener("click",e=>{const b=e.target.closest("[data-act]");if(b)A[b.dataset.act]?.(b.dataset.id,b.dataset.v)});
+const A={more:()=>{ordersShown+=20;renderOrders()},chip:(i,v)=>{$("filterSelect").value=v;ordersPage=1;renderOrders()},page:i=>{ordersPage=Number(i);renderOrders();$("ordersPanel").scrollIntoView({behavior:"smooth"})},tab:go,pay:(i,v)=>{closeModal();updatePayment(i,v)},detail:showOrder,closeModal,copy:copyText,delOrder:deleteOrder,editGame,togGame:toggleGame,delGame:deleteGame,editPkg:editPackage,togPkg:togglePackage,delPkg:deletePackage};
+document.addEventListener("click",e=>{const b=e.target.closest("[data-act]");if(b)A[b.dataset.act]?.(b.dataset.id,b.dataset.v,b)});
 document.addEventListener("change",e=>{if(e.target.classList.contains("statusSelect"))updateStatus(e.target.dataset.status,e.target.value)});
 
 /* SESSION */
