@@ -79,6 +79,18 @@ input[readonly]{background:var(--soft)}
 .wa{position:fixed;right:18px;bottom:20px;z-index:20;display:flex;align-items:center;gap:9px;padding:12px 17px;background:#25D366;color:#062b16;border-radius:50px;text-decoration:none;font-size:14px;font-weight:800;box-shadow:0 6px 20px #25d36655}
 @media(min-width:650px){.games{grid-template-columns:repeat(3,1fr)}.packages{grid-template-columns:repeat(4,1fr)}.steps,.quotes{grid-template-columns:repeat(3,1fr)}.hero h1{font-size:54px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
+.bn{position:relative;margin:16px 5% 0;border-radius:20px;overflow:hidden;aspect-ratio:5/2;min-height:150px;background:var(--navy);box-shadow:0 8px 24px #0b1a4033}
+.bn-track{display:flex;height:100%;transition:transform .5s ease}
+.bn-slide{min-width:100%;height:100%;background-size:cover;background-position:center;cursor:pointer;position:relative}
+.bn-def{display:flex;align-items:center;justify-content:space-between;padding:0 7%;color:#fff}
+.bn-h{font-size:clamp(22px,6vw,46px);font-weight:900;line-height:1.05}
+.bn-s{color:#cfe0ff;font-size:clamp(11px,2.6vw,16px);margin:6px 0 12px}
+.bn-b{display:inline-block;background:var(--cyan);color:#04122b;font-weight:900;font-size:clamp(11px,2.4vw,14px);padding:8px 16px;border-radius:30px}
+.bn-e{font-size:clamp(54px,16vw,120px);filter:drop-shadow(0 0 24px #22c3ffaa)}
+.bn-arrow{position:absolute;top:50%;transform:translateY(-50%);width:34px;height:34px;border-radius:50%;border:0;background:#ffffffcc;color:#0b1a40;font-size:20px;cursor:pointer;padding:0}
+.bn-l{left:10px}.bn-r{right:10px}
+.bn-dots{position:absolute;bottom:8px;left:0;right:0;display:flex;justify-content:center;gap:6px}
+.bn-dot{width:8px;height:8px;border-radius:50%;border:0;background:#ffffff77;padding:0;cursor:pointer;transition:.3s}.bn-dot.on{background:#fff;width:22px;border-radius:8px}
 </style>
 </head>
 <body>
@@ -86,6 +98,8 @@ input[readonly]{background:var(--soft)}
 
 <header><div class="logo"><img id="logoImg" class="hidden" alt="Logo"><div id="logoText">LOOT<span>BABA</span><small>GAME KA BABA!</small></div></div><nav><a href="#gamesSection" onclick="showGames()">GAMES ↗</a></nav></header>
 <div id="notice" class="notice-bar hidden"></div>
+
+<div class="bn" id="banner"><div class="bn-track" id="bnTrack"></div><button class="bn-arrow bn-l" id="bnPrev" type="button" aria-label="Previous">‹</button><button class="bn-arrow bn-r" id="bnNext" type="button" aria-label="Next">›</button><div class="bn-dots" id="bnDots"></div></div>
 
 <div class="hero">
 <span class="fl">💎</span><span class="fl">🔥</span><span class="fl">🎮</span><span class="fl">⚡</span>
@@ -243,14 +257,49 @@ console.error(err);alert("Order could not be submitted: "+(err.message||"Please 
 });
 
 
+
+/* BANNER SLIDER (built-in slides until you add banners from admin) */
+const DEF_SLIDES=[
+{t:"FREE FIRE",s:"Diamonds • Weekly • Monthly",e:"🔥",c:"linear-gradient(120deg,#0b1a40 30%,#c2410c)",g:"Free Fire"},
+{t:"PUBG UC",s:"Available now",e:"🎯",c:"linear-gradient(120deg,#0b1a40 30%,#b45309)",g:"PUBG Mobile"},
+{t:"ROBLOX ROBUX",s:"Fast top-up with Fonepay",e:"🧱",c:"linear-gradient(120deg,#0b1a40 30%,#1d4ed8)",g:"Roblox"}];
+let bnList=DEF_SLIDES.map(x=>({def:x})),bnI=0,bnT=null;
+const bnEl=$("banner");
+function bnGo(i){const n=bnList.length;bnI=(i+n)%n;$("bnTrack").style.transform="translateX(-"+bnI*100+"%)";[...$("bnDots").children].forEach((d,k)=>d.classList.toggle("on",k===bnI))}
+function bnAuto(){clearInterval(bnT);if(bnList.length>1)bnT=setInterval(()=>bnGo(bnI+1),4500)}
+function bnClick(b){
+const l=b.link||"";
+if(l.startsWith("game:")){showPackages(l.slice(5));return}
+if(/^https?:/.test(l)){window.open(l,"_blank","noopener");return}
+if(b.def){if(games.some(x=>x[0]===b.def.g))showPackages(b.def.g);else $("gamesSection").scrollIntoView({behavior:"smooth"})}
+}
+function renderBanner(){
+const tr=$("bnTrack");tr.innerHTML="";$("bnDots").innerHTML="";
+bnList.forEach((b,i)=>{
+const s=el("div","bn-slide");
+if(b.img){s.style.backgroundImage='url("'+String(b.img).replace(/"/g,"%22")+'")'}
+else{s.style.background=b.def.c;s.classList.add("bn-def");const tx=el("div","bn-tx");tx.append(el("div","bn-h",b.def.t),el("div","bn-s",b.def.s),el("span","bn-b","ORDER NOW →"));s.append(tx,el("div","bn-e",b.def.e))}
+s.onclick=()=>bnClick(b);tr.append(s);
+const d=el("button","bn-dot");d.type="button";d.setAttribute("aria-label","Slide "+(i+1));d.onclick=e=>{e.stopPropagation();bnGo(i);bnAuto()};$("bnDots").append(d)});
+bnGo(0);bnAuto();
+}
+function setBanners(list){bnList=list;renderBanner()}
+$("bnPrev").onclick=()=>{bnGo(bnI-1);bnAuto()};$("bnNext").onclick=()=>{bnGo(bnI+1);bnAuto()};
+let bx0=null;
+bnEl.addEventListener("touchstart",e=>{bx0=e.touches[0].clientX},{passive:true});
+bnEl.addEventListener("touchend",e=>{if(bx0===null)return;const dx=e.changedTouches[0].clientX-bx0;if(Math.abs(dx)>40){bnGo(bnI+(dx<0?1:-1));bnAuto()}bx0=null});
+renderBanner();
+
 /* LIVE DATA FROM ADMIN DASHBOARD (falls back to built-in data if unavailable) */
 async function loadLive(){
 try{
-const [s,g,p]=await Promise.all([
+const [s,g,p,bnr]=await Promise.all([
 supabase.from("site_settings").select("*").eq("id",1).maybeSingle(),
 supabase.from("games").select("*").eq("is_active",true).order("sort_order").order("name"),
-supabase.from("packages").select("*").eq("is_active",true).order("sort_order")]);
+supabase.from("packages").select("*").eq("is_active",true).order("sort_order"),
+supabase.from("banners").select("*").eq("is_active",true).order("sort_order")]);
 const st=s.data;
+if(bnr&&bnr.data&&bnr.data.length)setBanners(bnr.data.map(b=>({img:b.image_url,link:b.link_url})));
 if(location.hash==="#debug")alert("settings: "+(s.error?s.error.message:s.data?"OK, logo="+(s.data.logo_url?"yes":"no")+", qr="+(s.data.payment_qr_url?"yes":"no"):"EMPTY (no row / no permission)")+"\ngames: "+(g.error?g.error.message:(g.data||[]).length)+"\npackages: "+(p.error?p.error.message:(p.data||[]).length));
 if(st){
 const nm=(st.site_name||"").trim(),tg=(st.tagline||"").trim();
