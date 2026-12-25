@@ -654,5 +654,64 @@ document.addEventListener("change",e=>{if(e.target.classList.contains("statusSel
 const {data:sd}=await supabase.auth.getSession();
 if(sd.session?.user)await checkAdmin(sd.session.user);else showLogin();
 </script>
+<!-- BANNER MANAGER -->
+<script type="module">
+import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
+const db = createClient("https://kxblpdzyunuzvqzleocb.supabase.co", "sb_publishable_B7scxO-tGqC7asmYZLg98g_QqqiayfP");
+const $ = id => document.getElementById(id);
+const nav = document.createElement("button");
+nav.dataset.act = "tab"; nav.dataset.id = "bannersPanel"; nav.textContent = "🖼️ Banners";
+document.querySelector(".nav").append(nav);
+const panel = document.createElement("section");
+panel.id = "bannersPanel"; panel.className = "panel card hidden";
+panel.innerHTML = `<h3>Banner Manager</h3>
+<p class="help">Size: 1200 × 600 pixel (2:1). PNG, JPG ya WEBP, 5 MB se kam.</p>
+<label>Banner image</label><input type="file" id="bFile" accept="image/png,image/jpeg,image/webp">
+<label>Banner dabane par kya khule</label><select id="bGame"></select>
+<label>Order (chhota number pehle)</label><input type="number" id="bOrder" value="0">
+<button type="button" class="primary" id="bAdd" style="margin-top:14px">Banner Add Karo</button>
+<div class="message" id="bMsg"></div><div id="bList"></div>`;
+document.querySelector(".main").append(panel);
+const say = t => $("bMsg").textContent = t;
+
+async function load() {
+  const [b, g] = await Promise.all([
+    db.from("banners").select("*").order("sort_order").order("created_at"),
+    db.from("games").select("name").order("sort_order")]);
+  $("bGame").replaceChildren(new Option("Kuch nahi", ""), ...(g.data || []).map(x => new Option(x.name, "game:" + x.name)));
+  if (b.error) return say("Load error: " + b.error.message);
+  $("bList").replaceChildren(...b.data.map(row));
+  if (!b.data.length) $("bList").textContent = "Abhi koi banner nahi hai.";
+}
+function row(x) {
+  const d = document.createElement("div"); d.className = "item";
+  const img = document.createElement("img"); img.src = x.image_url; img.style.cssText = "width:100%;max-width:360px;border-radius:10px;display:block";
+  const info = document.createElement("div"); info.className = "muted";
+  info.textContent = `${x.is_active ? "Active" : "Hidden"} | Order ${x.sort_order} | ${x.link_url || "No link"}`;
+  const button = (text, cls, fn) => { const b = document.createElement("button"); b.type = "button"; b.className = cls; b.textContent = text; b.onclick = fn; return b; };
+  const done = r => r.error ? say(r.error.message) : load();
+  d.append(img, info,
+    button(x.is_active ? "Hide" : "Show", "warning", async () => done(await db.from("banners").update({ is_active: !x.is_active }).eq("id", x.id))),
+    button("Delete", "danger", async () => confirm("Banner delete karein?") && done(await db.from("banners").delete().eq("id", x.id))));
+  return d;
+}
+$("bAdd").onclick = async () => {
+  const f = $("bFile").files[0];
+  if (!f) return say("Pehle image chuno.");
+  if (!["image/png", "image/jpeg", "image/webp"].includes(f.type) || f.size > 5 * 1024 * 1024) return say("PNG/JPG/WEBP, 5 MB se kam image chuno.");
+  $("bAdd").disabled = true; say("Upload ho raha hai...");
+  try {
+    const path = "banner-" + Date.now() + "." + f.type.split("/")[1];
+    const up = await db.storage.from("lootbaba-assets").upload(path, f, { contentType: f.type });
+    if (up.error) throw up.error;
+    const image_url = db.storage.from("lootbaba-assets").getPublicUrl(path).data.publicUrl;
+    const r = await db.from("banners").insert([{ image_url, link_url: $("bGame").value, sort_order: Number($("bOrder").value || 0) }]);
+    if (r.error) throw r.error;
+    $("bFile").value = ""; say("Banner lag gaya ✓"); await load();
+  } catch (e) { say("Fail: " + e.message); }
+  $("bAdd").disabled = false;
+};
+nav.addEventListener("click", () => { setTimeout(() => $("pageTitle").textContent = "Banners"); load(); });
+</script>
 </body>
 </html>
