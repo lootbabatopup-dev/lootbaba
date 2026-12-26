@@ -655,6 +655,7 @@ const {data:sd}=await supabase.auth.getSession();
 if(sd.session?.user)await checkAdmin(sd.session.user);else showLogin();
 </script>
 
+
 <!-- BANNER MANAGER -->
 <script type="module">
 import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
@@ -766,6 +767,61 @@ $("fAdd").onclick = async () => {
   $("fAdd").disabled = false;
 };
 fnav.addEventListener("click", () => { setTimeout(() => $("pageTitle").textContent = "Tyohar"); floadList(); });
+
+// extra manager
+const xnav = document.createElement("button");
+xnav.dataset.act = "tab"; xnav.dataset.id = "extraPanel"; xnav.textContent = "🧰 Shop / Offer / Logo";
+document.querySelector(".nav").append(xnav);
+const xp = document.createElement("section");
+xp.id = "extraPanel"; xp.className = "panel card hidden";
+xp.innerHTML = `<h3>Shop chalu / band</h3><input id="xNote" placeholder="Band hone par message">
+<button type="button" class="success" id="xOpen">Shop Chalu</button><button type="button" class="danger" id="xClose">Shop Band</button>
+<h3 style="margin-top:22px">Game Logo</h3><select id="xGame"></select><input type="file" id="xLogo" accept="image/png,image/jpeg,image/webp">
+<button type="button" class="primary" id="xUp">Logo Lagao</button>
+<h3 style="margin-top:22px">Offer Price</h3><select id="xPack"></select><input type="number" id="xPrice" min="1" placeholder="Offer price (NPR)">
+<button type="button" class="primary" id="xOffer">Offer Chalu Karo</button><div class="message" id="xMsg"></div><div id="xList"></div>`;
+document.querySelector(".main").append(xp);
+const xsay = t => $("xMsg").textContent = t;
+let packs = [];
+async function xload() {
+  const [g, p, st] = await Promise.all([
+    db.from("games").select("id, name").order("sort_order"),
+    db.from("packages").select("id, name, price, old_price, games(name)").order("sort_order"),
+    db.from("site_settings").select("shop_open, shop_note").eq("id", 1).maybeSingle()]);
+  if (g.error || p.error || st.error) return xsay("Load error: pehle 6-extra SQL chalao.");
+  packs = p.data;
+  $("xNote").value = st.data?.shop_note || "";
+  $("xGame").replaceChildren(...g.data.map(x => new Option(x.name, x.id)));
+  $("xPack").replaceChildren(...packs.filter(x => x.price !== null).map(x => new Option(`${x.games?.name} - ${x.name} (NPR ${x.price})`, x.id)));
+  $("xList").replaceChildren(...packs.filter(x => x.old_price !== null).map(x => {
+    const b = document.createElement("button"); b.type = "button"; b.className = "warning";
+    b.textContent = `Offer band: ${x.games?.name} ${x.name} (${x.old_price} → ${x.price})`;
+    b.onclick = () => save("packages", { price: x.old_price, old_price: null }, x.id);
+    return b;
+  }));
+  xsay(st.data?.shop_open === false ? "Shop abhi BAND hai." : "Shop abhi CHALU hai.");
+}
+async function save(table, values, id) {
+  const r = await db.from(table).update(values).eq("id", id);
+  if (r.error) return xsay("Fail: " + r.error.message);
+  await xload();
+}
+$("xOpen").onclick = () => save("site_settings", { shop_open: true, shop_note: $("xNote").value.trim() }, 1);
+$("xClose").onclick = () => save("site_settings", { shop_open: false, shop_note: $("xNote").value.trim() }, 1);
+$("xOffer").onclick = () => {
+  const x = packs.find(k => k.id === $("xPack").value), n = Number($("xPrice").value), was = x && Number(x.old_price ?? x.price);
+  if (!x || !(n >= 1 && n < was)) return xsay("Offer price asli price se kam hona chahiye.");
+  save("packages", { price: n, old_price: was }, x.id);
+};
+$("xUp").onclick = async () => {
+  const f = $("xLogo").files[0];
+  if (!f || !["image/png", "image/jpeg", "image/webp"].includes(f.type) || f.size > 5 * 1024 * 1024) return xsay("PNG/JPG/WEBP, 5 MB se kam logo chuno.");
+  const path = "logo-" + Date.now() + "." + f.type.split("/")[1];
+  const up = await db.storage.from("lootbaba-assets").upload(path, f, { contentType: f.type });
+  if (up.error) return xsay("Fail: " + up.error.message);
+  await save("games", { logo_url: db.storage.from("lootbaba-assets").getPublicUrl(path).data.publicUrl }, $("xGame").value);
+};
+xnav.addEventListener("click", () => { setTimeout(() => $("pageTitle").textContent = "Shop / Offer / Logo"); xload(); });
 </script>
 </body>
 </html>
