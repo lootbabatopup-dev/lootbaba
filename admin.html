@@ -654,6 +654,7 @@ document.addEventListener("change",e=>{if(e.target.classList.contains("statusSel
 const {data:sd}=await supabase.auth.getSession();
 if(sd.session?.user)await checkAdmin(sd.session.user);else showLogin();
 </script>
+
 <!-- BANNER MANAGER -->
 <script type="module">
 import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
@@ -712,6 +713,59 @@ $("bAdd").onclick = async () => {
   $("bAdd").disabled = false;
 };
 nav.addEventListener("click", () => { setTimeout(() => $("pageTitle").textContent = "Banners"); load(); });
+
+// tyohar manager
+const fnav = document.createElement("button");
+fnav.dataset.act = "tab"; fnav.dataset.id = "festPanel"; fnav.textContent = "🎉 Tyohar";
+document.querySelector(".nav").append(fnav);
+const fp = document.createElement("section");
+fp.id = "festPanel"; fp.className = "panel card hidden";
+fp.innerHTML = `<h3>Tyohar Theme</h3>
+<label>Tyohar ka naam</label><input id="fName" placeholder="Happy Dashain">
+<label>Message</label><input id="fText" placeholder="Dashain ki shubhkamna!">
+<label>Girne wala emoji</label><input id="fEmoji" placeholder="🪔">
+<label>Rang</label><input type="color" id="fColor" value="#d32f2f" style="height:48px">
+<label>Popup photo (optional, 1080 × 1080)</label><input type="file" id="fFile" accept="image/png,image/jpeg,image/webp">
+<label>Kab se</label><input type="date" id="fStart"><label>Kab tak</label><input type="date" id="fEnd">
+<button type="button" class="primary" id="fAdd" style="margin-top:14px">Tyohar Add Karo</button>
+<div class="message" id="fMsg"></div><div id="fList"></div>`;
+document.querySelector(".main").append(fp);
+const fsay = t => $("fMsg").textContent = t;
+async function floadList() {
+  const r = await db.from("festivals").select("*").order("created_at", { ascending: false });
+  if (r.error) return fsay("Load error: " + r.error.message);
+  $("fList").replaceChildren(...r.data.map(x => {
+    const d = document.createElement("div"); d.className = "item";
+    const t = document.createElement("div");
+    t.textContent = `${x.emoji} ${x.name} | ${x.is_active ? "Active" : "Hidden"} | ${x.start_date || "…"} se ${x.end_date || "…"}`;
+    const button = (text, cls, fn) => { const b = document.createElement("button"); b.type = "button"; b.className = cls; b.textContent = text; b.onclick = fn; return b; };
+    const done = q => q.error ? fsay(q.error.message) : floadList();
+    d.append(t,
+      button(x.is_active ? "Hide" : "Show", "warning", async () => done(await db.from("festivals").update({ is_active: !x.is_active }).eq("id", x.id))),
+      button("Delete", "danger", async () => confirm("Delete karein?") && done(await db.from("festivals").delete().eq("id", x.id))));
+    return d;
+  }));
+}
+$("fAdd").onclick = async () => {
+  const name = $("fName").value.trim(), f = $("fFile").files[0];
+  if (!name) return fsay("Naam likho.");
+  if (f && (!["image/png", "image/jpeg", "image/webp"].includes(f.type) || f.size > 5 * 1024 * 1024)) return fsay("PNG/JPG/WEBP, 5 MB se kam photo chuno.");
+  $("fAdd").disabled = true; fsay("Save ho raha hai...");
+  try {
+    let image_url = "";
+    if (f) {
+      const path = "fest-" + Date.now() + "." + f.type.split("/")[1];
+      const up = await db.storage.from("lootbaba-assets").upload(path, f, { contentType: f.type });
+      if (up.error) throw up.error;
+      image_url = db.storage.from("lootbaba-assets").getPublicUrl(path).data.publicUrl;
+    }
+    const r = await db.from("festivals").insert([{ name, message: $("fText").value.trim(), emoji: $("fEmoji").value.trim(), color: $("fColor").value, image_url, start_date: $("fStart").value || null, end_date: $("fEnd").value || null }]);
+    if (r.error) throw r.error;
+    $("fFile").value = ""; fsay("Tyohar lag gaya ✓"); await floadList();
+  } catch (e) { fsay("Fail: " + e.message); }
+  $("fAdd").disabled = false;
+};
+fnav.addEventListener("click", () => { setTimeout(() => $("pageTitle").textContent = "Tyohar"); floadList(); });
 </script>
 </body>
 </html>
