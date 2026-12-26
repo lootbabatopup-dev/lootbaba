@@ -330,6 +330,7 @@ $("checkout").onclick=function(e){if(e.target===this)closeCheckout()};
 $("successModal").onclick=function(e){if(e.target===this)finishOrder()};
 </script>
 
+
 <!-- NAYA DESIGN: index.html mein </body> se theek PEHLE paste karo -->
 <style>
 body{background:#fff;padding-bottom:80px}
@@ -361,9 +362,16 @@ body{background:#fff;padding-bottom:80px}
 .wa{z-index:31;bottom:80px}#checkout{padding-bottom:90px!important}
 #checkout{background:#fff;padding:0;z-index:30}
 #checkout .modal-box{margin:0 auto;box-shadow:none;border-radius:0;padding:18px}
-#playerName,label:has(+#playerName),#whatsapp,label:has(+#whatsapp),#paymentMethod,label:has(+#paymentMethod),#amountPaid,label:has(+#amountPaid){display:none}
+#successModal{z-index:32}#successModal .success-icon{font-size:36px;margin:0}#successModal .success-title{font-size:20px;margin:4px 0}#successModal .receipt{margin-top:12px}#successModal .receipt-row{padding:4px 0}#successModal .receipt-row:nth-child(4),#successModal .receipt-row:nth-child(5){display:none}#successModal .receipt-row:nth-child(3) strong{font-size:17px;color:var(--blue)}#successModal .ok{margin-top:12px;padding:12px}#playerName,label:has(+#playerName),#whatsapp,label:has(+#whatsapp),#paymentMethod,label:has(+#paymentMethod),#amountPaid,label:has(+#amountPaid){display:none}
+.fest-bar{color:#fff;text-align:center;padding:10px 14px;font-weight:800;font-size:14px}
+.fest-fall{position:fixed;top:-40px;z-index:8;pointer-events:none;font-size:22px;animation:festfall linear infinite}
+@keyframes festfall{to{transform:translateY(110vh) rotate(360deg)}}
+.fest-pop{position:fixed;inset:0;z-index:40;background:#000b;display:grid;place-items:center;padding:20px;overflow:auto}
+.fest-pop div{background:#fff;border-radius:20px;padding:18px;max-width:400px;width:100%;text-align:center}
+.fest-pop img{width:100%;border-radius:12px}.fest-pop h2{color:var(--navy);margin:10px 0 4px}
 </style>
 <script type="module">
+import { createClient as festClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
 const $ = id => document.getElementById(id);
 const make = (cls, html) => { const d = document.createElement("div"); d.className = cls; d.innerHTML = html; return d; };
 $("gamesSection").querySelector("h2").outerHTML = '<div class="title">Select Items</div>';
@@ -407,6 +415,31 @@ new MutationObserver(() => {
 
 const bar = make("tabbar", '<a href="#"><span>🏠</span>Home</a><a href="#gamesSection"><span>🎮</span>Games</a><a href="https://wa.me/9779716384808" target="_blank" rel="noopener"><span>🎧</span>Support</a>');
 document.body.append(bar);
+
+// tyohar theme
+try {
+  const fdb = festClient("https://kxblpdzyunuzvqzleocb.supabase.co", "sb_publishable_B7scxO-tGqC7asmYZLg98g_QqqiayfP");
+  const today = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Kathmandu" }).format(new Date());
+  const { data } = await fdb.from("festivals").select("*").eq("is_active", true).order("created_at", { ascending: false });
+  const f = (data || []).find(x => (!x.start_date || x.start_date <= today) && (!x.end_date || x.end_date >= today));
+  if (f) {
+    const strip = make("fest-bar", ""); strip.style.background = f.color; strip.textContent = `${f.emoji} ${f.message || f.name} ${f.emoji}`;
+    document.querySelector("header").after(strip);
+    for (let i = 0; f.emoji && i < 18; i++) {
+      const e = make("fest-fall", ""); e.textContent = f.emoji;
+      e.style.left = Math.random() * 95 + "%"; e.style.animationDuration = 6 + Math.random() * 7 + "s"; e.style.animationDelay = Math.random() * 7 + "s";
+      document.body.append(e);
+    }
+    let seen; try { seen = sessionStorage.getItem("fest") === f.id; sessionStorage.setItem("fest", f.id); } catch {}
+    if (!seen) {
+      const pop = make("fest-pop", '<div><img alt=""><h2></h2><p></p><button type="button" class="submit">SHOPPING KARO</button></div>');
+      const img = pop.querySelector("img"); f.image_url ? img.src = f.image_url : img.remove();
+      pop.querySelector("h2").textContent = `${f.emoji} ${f.name}`; pop.querySelector("p").textContent = f.message;
+      pop.onclick = e => { if (e.target === pop || e.target.tagName === "BUTTON") pop.remove(); };
+      document.body.append(pop);
+    }
+  }
+} catch (e) { console.error(e); }
 </script>
 </body>
 </html>
