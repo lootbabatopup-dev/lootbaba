@@ -656,6 +656,7 @@ if(sd.session?.user)await checkAdmin(sd.session.user);else showLogin();
 </script>
 
 
+
 <!-- BANNER MANAGER -->
 <script type="module">
 import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
@@ -822,6 +823,23 @@ $("xUp").onclick = async () => {
   await save("games", { logo_url: db.storage.from("lootbaba-assets").getPublicUrl(path).data.publicUrl }, $("xGame").value);
 };
 xnav.addEventListener("click", () => { setTimeout(() => $("pageTitle").textContent = "Shop / Offer / Logo"); xload(); });
+
+// Fonepay account chuno
+const acc = document.createElement("div");
+acc.innerHTML = `<h3 style="margin-top:22px">Fonepay QR Account</h3><select id="acSel"><option value="1">Account 1</option><option value="2">Account 2</option><option value="3">Account 3</option></select>
+<button type="button" class="primary" id="acSave">Ye Account Chalu Karo</button><div class="message" id="acMsg"></div>`;
+xp.append(acc);
+xnav.addEventListener("click", async () => {
+  const r = await db.from("site_settings").select("fonepay_account").eq("id", 1).maybeSingle();
+  $("acMsg").textContent = r.error ? "Pehle 9-account SQL chalao." : "Abhi Account " + r.data.fonepay_account + " chalu hai.";
+  if (r.data) $("acSel").value = r.data.fonepay_account;
+});
+$("acSave").onclick = async () => {
+  const n = Number($("acSel").value);
+  if (!confirm("Ab naye QR ka paisa Account " + n + " mein jayega. Pakka?")) return;
+  const r = await db.from("site_settings").update({ fonepay_account: n }).eq("id", 1);
+  $("acMsg").textContent = r.error ? "Fail: " + r.error.message : "Account " + n + " chalu ho gaya ✓";
+};
 </script>
 </body>
 </html>
