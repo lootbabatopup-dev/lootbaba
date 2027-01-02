@@ -658,6 +658,7 @@ if(sd.session?.user)await checkAdmin(sd.session.user);else showLogin();
 
 
 
+
 <!-- BANNER MANAGER -->
 <script type="module">
 import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
@@ -827,7 +828,7 @@ xnav.addEventListener("click", () => { setTimeout(() => $("pageTitle").textConte
 
 // Fonepay account chuno
 const acc = document.createElement("div");
-acc.innerHTML = `<h3 style="margin-top:22px">Fonepay QR Account</h3><select id="acSel"><option value="1">Account 1</option><option value="2">Account 2</option><option value="3">Account 3</option></select>
+acc.innerHTML = `<h3 style="margin-top:22px">Fonepay QR Account</h3><select id="acSel"><option value="1">Account 1 - R.I General Store</option><option value="2">Account 2 - AK Point</option></select>
 <button type="button" class="primary" id="acSave">Ye Account Chalu Karo</button><div class="message" id="acMsg"></div>`;
 xp.append(acc);
 xnav.addEventListener("click", async () => {
@@ -841,6 +842,53 @@ $("acSave").onclick = async () => {
   const r = await db.from("site_settings").update({ fonepay_account: n }).eq("id", 1);
   $("acMsg").textContent = r.error ? "Fail: " + r.error.message : "Account " + n + " chalu ho gaya ✓";
 };
+
+// package report
+const rnav = document.createElement("button");
+rnav.dataset.act = "tab"; rnav.dataset.id = "pkgPanel"; rnav.textContent = "📈 Package Report";
+document.querySelector(".nav").append(rnav);
+const rp = document.createElement("section");
+rp.id = "pkgPanel"; rp.className = "panel card hidden";
+rp.innerHTML = `<h3>Package Report</h3><select id="rWhen"><option value="today">Aaj ke orders</option><option value="all">Sabhi orders</option></select>
+<p class="help">Rejected payment wale order isme nahi gine jaate. "Baaki units" = jo abhi Completed nahi hue.</p><div class="message" id="rMsg"></div><div id="rOut"></div>`;
+document.querySelector(".main").append(rp);
+const catOf = n => /level\s*up/i.test(n) ? "Level Up Pass" : /weekly/i.test(n) ? "Weekly" : /monthly/i.test(n) ? "Monthly" : /pass/i.test(n) ? "Pass" :
+  /diamond/i.test(n) ? "Diamonds" : /\buc\b/i.test(n) ? "UC" : /robux/i.test(n) ? "Robux" : /coin/i.test(n) ? "Coins" : /\bcp\b/i.test(n) ? "CP" :
+  /\bvp\b/i.test(n) ? "VP" : /gem/i.test(n) ? "Gems" : /crystal/i.test(n) ? "Crystals" : "Other";
+const unitsOf = n => ["Diamonds", "UC", "Robux", "Coins", "CP", "VP", "Gems", "Crystals"].includes(catOf(n)) ? Number((n.match(/\d+/) || [0])[0]) : 0;
+const safe = v => String(v ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+async function report() {
+  $("rMsg").textContent = "Load ho raha hai...";
+  const rows = [];
+  for (let from = 0; ; from += 1000) {
+    let q = db.from("orders").select("game, package_name, status, payment_status").order("created_at").range(from, from + 999);
+    if ($("rWhen").value === "today") q = q.gte("created_at", new Date(new Date().setHours(0, 0, 0, 0)).toISOString());
+    const r = await q;
+    if (r.error) return $("rMsg").textContent = "Error: " + r.error.message;
+    rows.push(...r.data);
+    if (r.data.length < 1000) break;
+  }
+  const games = {};
+  for (const o of rows) {
+    if (o.payment_status === "Rejected") continue;
+    const cat = catOf(o.package_name), g = games[o.game] ||= {}, c = g[cat] ||= {};
+    const p = c[o.package_name] ||= { Pending: 0, Processing: 0, Completed: 0, Verified: 0 };
+    if (o.status in p) p[o.status]++;
+    if (o.payment_status === "Verified") p.Verified++;
+  }
+  const line = (name, x, bold) => `<tr style="${bold ? "font-weight:800;background:var(--soft)" : ""}"><td style="text-align:left">${safe(name)}</td><td>${x.Pending}</td><td>${x.Processing}</td><td>${x.Completed}</td><td>${x.Verified}</td></tr>`;
+  $("rOut").innerHTML = Object.entries(games).map(([game, cats]) => `<h3 style="margin-top:18px">${safe(game)}</h3>` + Object.entries(cats).map(([cat, packs]) => {
+    const list = Object.entries(packs).sort((x, y) => unitsOf(x[0]) - unitsOf(y[0]));
+    const total = { Pending: 0, Processing: 0, Completed: 0, Verified: 0 };
+    let left = 0;
+    for (const [name, x] of list) { for (const k in total) total[k] += x[k]; left += unitsOf(name) * (x.Pending + x.Processing); }
+    return `<div style="overflow-x:auto;margin-bottom:12px"><table style="width:100%;border-collapse:collapse;font-size:12px;text-align:center" border="1" cellpadding="5">
+<tr><th style="text-align:left">${cat}</th><th>Pending</th><th>Processing</th><th>Completed</th><th>Verified</th></tr>${list.map(([n, x]) => line(n, x)).join("")}${line("Total orders", total, true)}</table>${left ? `<b>Baaki units: ${left} ${cat}</b>` : ""}</div>`;
+  }).join("")).join("") || '<p class="muted">Koi order nahi.</p>';
+  $("rMsg").textContent = "";
+}
+$("rWhen").onchange = report;
+rnav.addEventListener("click", () => { setTimeout(() => $("pageTitle").textContent = "Package Report"); report(); });
 </script>
 </body>
 </html>
