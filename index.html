@@ -333,6 +333,7 @@ $("successModal").onclick=function(e){if(e.target===this)finishOrder()};
 
 
 
+
 <!-- NAYA DESIGN: index.html mein </body> se theek PEHLE paste karo -->
 <style>
 body{background:#fff;padding-bottom:80px}
@@ -486,19 +487,51 @@ document.addEventListener("submit", e => {
   if (e.target.id !== "orderForm" || uid.length < 5) return;
   save("uid:" + $("selectedGame").textContent.toUpperCase(), uid); save("lastUid", uid);
 }, true);
-async function done() {
+// live order tracker + Baba Card
+const track = make("panel", "");
+track.style.cssText = "display:none;position:fixed;left:10px;right:10px;bottom:142px;z-index:7;max-width:420px;margin:auto;border:2px solid var(--blue)";
+document.body.append(track);
+function babaCard(o) {
+  const c = document.createElement("canvas"), x = c.getContext("2d"); c.width = c.height = 1080;
+  const g = x.createLinearGradient(0, 0, 1080, 1080); g.addColorStop(0, "#0b1a40"); g.addColorStop(1, "#1d6fe0");
+  x.fillStyle = g; x.fillRect(0, 0, 1080, 1080); x.textAlign = "center";
+  const line = (t, y, size, color) => { x.fillStyle = color || "#fff"; x.font = `900 ${size}px Outfit, Arial`; x.fillText(t, 540, y, 980); };
+  line("LOOTBABA", 140, 80, "#22c3ff"); line("🎉", 360, 170); line("BOOYAH!", 520, 150, "#ffd43b");
+  line(o.package_name, 670, 90); line(o.game, 760, 55, "#cfe0ff"); line("Top-up ho gaya ✅", 870, 55);
+  line("lootbabatopup.com", 1000, 46, "#22c3ff");
+  c.toBlob(async b => {
+    const file = new File([b], "baba-card.png", { type: "image/png" });
+    if (navigator.canShare?.({ files: [file] })) { try { await navigator.share({ files: [file] }); return; } catch (e) { if (e.name === "AbortError") return; } }
+    const a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = file.name; a.click();
+  });
+}
+async function follow() {
   const uid = load("lastUid");
   if (uid.length < 5) return;
   const { data } = await xdb.rpc("order_status", { q: uid });
-  const o = (data || []).find(x => x.status === "Completed" && Date.now() - new Date(x.created_at) < 864e5);
-  if (!o || load("told") === o.created_at) return;
-  save("told", o.created_at);
-  const pop = make("fest-pop", '<div><h2>✅ Top-up ho gaya!</h2><p></p><button type="button" class="submit">OK</button></div>');
-  pop.querySelector("p").textContent = `${o.game} · ${o.package_name}. Game khol kar check karo.`;
-  pop.querySelector("button").onclick = () => pop.remove();
-  document.body.append(pop);
+  const o = (data || [])[0];
+  if (!o || Date.now() - new Date(o.created_at) > 864e5 || load("closed") === o.created_at) return track.style.display = "none";
+  const rejected = o.payment_status === "Rejected", complete = o.status === "Completed";
+  const step = complete ? 3 : o.status === "Processing" ? 2 : o.payment_status === "Verified" ? 1 : 0;
+  const names = ["Order mila, payment check ho raha hai", "Payment mil gaya", "Baba top-up kar raha hai", "Pahunch gaya 🎉"];
+  track.innerHTML = '<a href="#" style="float:right;font-size:20px;text-decoration:none">✕</a><strong></strong><div></div>';
+  track.querySelector("strong").textContent = `${o.game} · ${o.package_name}`;
+  const box = track.querySelector("div");
+  if (rejected) box.textContent = "⚠️ Payment confirm nahi hua. WhatsApp Support se baat karo.";
+  else names.forEach((n, i) => {
+    const row = document.createElement("p"); row.textContent = `${i < step || complete ? "✅" : i === step ? "⏳" : "⚪"} ${n}`;
+    if (i === step) row.style.cssText = "font-weight:800;color:var(--navy)";
+    box.append(row);
+  });
+  if (complete && !rejected) {
+    const b = document.createElement("button"); b.type = "button"; b.className = "submit"; b.style.marginTop = "10px";
+    b.textContent = "📸 Baba Card share karo"; b.onclick = () => babaCard(o); box.append(b);
+  }
+  track.querySelector("a").onclick = e => { e.preventDefault(); save("closed", o.created_at); track.style.display = "none"; };
+  track.style.display = "block";
 }
-done(); setInterval(() => { if (!document.hidden) done(); }, 60000);
+document.addEventListener("submit", e => { if (e.target.id === "orderForm") setTimeout(follow, 4000); }, true);
+follow(); setInterval(() => { if (!document.hidden) follow(); }, 10000);
 
 // tyohar theme
 try {
