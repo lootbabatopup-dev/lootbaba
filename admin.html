@@ -659,6 +659,7 @@ if(sd.session?.user)await checkAdmin(sd.session.user);else showLogin();
 
 
 
+
 <!-- BANNER MANAGER -->
 <script type="module">
 import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
@@ -889,6 +890,61 @@ async function report() {
 }
 $("rWhen").onchange = report;
 rnav.addEventListener("click", () => { setTimeout(() => $("pageTitle").textContent = "Package Report"); report(); });
+
+// top-up queue
+const qnav = document.createElement("button");
+qnav.dataset.act = "tab"; qnav.dataset.id = "queuePanel"; qnav.textContent = "⚡ Top-up Queue";
+document.querySelector(".nav").prepend(qnav);
+const qp = document.createElement("section");
+qp.id = "queuePanel"; qp.className = "panel card hidden";
+qp.innerHTML = `<h3>Top-up Queue</h3><button type="button" class="secondary" id="qBell">🔔 Ghanti Chalu Karo</button><div class="message" id="qMsg"></div><div id="qList"></div>`;
+document.querySelector(".main").append(qp);
+let audio = null, known = null;
+function ring() {
+  if (!audio) return;
+  [0, .25, .5].forEach(t => { const o = audio.createOscillator(); o.frequency.value = 880; o.connect(audio.destination); o.start(audio.currentTime + t); o.stop(audio.currentTime + t + .15); });
+}
+$("qBell").onclick = () => { audio ||= new AudioContext(); audio.resume(); ring(); $("qBell").textContent = "🔔 Ghanti chalu hai"; };
+async function qSet(id, values) {
+  const r = await db.from("orders").update(values).eq("id", id);
+  if (r.error) return $("qMsg").textContent = "Fail: " + r.error.message;
+  await qLoad();
+}
+async function qLoad() {
+  const since = new Date(Date.now() - 864e5).toISOString();
+  const [open, recent] = await Promise.all([
+    db.from("orders").select("*").neq("status", "Completed").neq("payment_status", "Rejected").order("created_at").limit(100),
+    db.from("orders").select("id, player_id, package_name").neq("payment_status", "Rejected").gte("created_at", since)]);
+  if (open.error || recent.error) return;
+  if (known && open.data.some(o => !known.has(o.id))) ring();
+  known = new Set(open.data.map(o => o.id));
+  qnav.textContent = `⚡ Top-up Queue (${open.data.length})`;
+  $("qMsg").textContent = open.data.length ? "" : "Koi order baaki nahi ✓";
+  $("qList").replaceChildren(...open.data.map(o => {
+    const paid = o.payment_status === "Verified";
+    const twice = recent.data.some(x => x.id !== o.id && x.player_id === o.player_id && x.package_name === o.package_name);
+    const d = document.createElement("div"); d.className = "item";
+    const add = (text, css) => { const e = document.createElement("div"); e.textContent = text; e.style.cssText = css || ""; d.append(e); };
+    const button = (text, cls, fn) => { const b = document.createElement("button"); b.type = "button"; b.className = cls; b.textContent = text; b.onclick = fn; d.append(b); };
+    add(`${o.game} · ${o.package_name} · NPR ${o.amount}`, "font-weight:800");
+    add(`UID: ${o.player_id}`, "font-size:20px;font-weight:800;overflow-wrap:anywhere");
+    add(`${Math.floor((Date.now() - new Date(o.created_at)) / 60000)} minute se | ${o.status} | ${o.payment_status} | Code: ${o.payment_reference || "-"}`, paid ? "color:#12875c" : "color:#d33a3a");
+    if (twice) add("⚠️ Isi UID aur package ka dusra order 24 ghante mein hai. Top-up se pehle check karo.", "color:#d33a3a;font-weight:800");
+    button("📋 UID Copy", "primary", async () => {
+      if (!paid && !confirm("Payment Verified nahi hai. Phir bhi UID copy karein?")) return;
+      try { await navigator.clipboard.writeText(o.player_id); } catch { return prompt("UID copy karo:", o.player_id); }
+      if (paid && o.status === "Pending") await qSet(o.id, { status: "Processing" });
+    });
+    if (paid) button("Done ✓", "success", () => confirm(`${o.package_name} top-up ho gaya?`) && qSet(o.id, { status: "Completed" }));
+    else {
+      button("Payment Mil Gaya", "warning", () => confirm(`Statement mein NPR ${o.amount} check kiya?`) && qSet(o.id, { payment_status: "Verified" }));
+      button("Reject", "danger", () => confirm("Is order ko Reject karein?") && qSet(o.id, { payment_status: "Rejected" }));
+    }
+    return d;
+  }));
+}
+qnav.addEventListener("click", () => { setTimeout(() => $("pageTitle").textContent = "Top-up Queue"); qLoad(); });
+setInterval(() => { if (!$("app").classList.contains("hidden")) qLoad(); }, 15000);
 </script>
 </body>
 </html>
